@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14224a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Web Design II">
+<meta name="format-detection" content="telephone=no">
+<title>Web Design II Dashboard – ការរចនាគេហទំព័រ II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f5fa; --surface:#ffffff; --surface2:#eef1f8; --text:#16203a; --muted:#5b6784; --line:#dfe4ef;
+  --accent:#2f5fd0; --accent-ink:#ffffff; --accent-soft:#e4ecff; --good:#0f7b5f; --warn-bg:#fff4dc; --warn-ink:#6b4a00;
+  --hdr:#14224a; --hdr-ink:#ffffff; --shadow:0 1px 2px rgba(20,34,74,.06),0 6px 18px rgba(20,34,74,.06);
+  --font:"Noto Sans Khmer","Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1424; --surface:#161e33; --surface2:#1d2742; --text:#e8ecf7; --muted:#9aa6c4; --line:#2a3556;
+    --accent:#7aa2ff; --accent-ink:#0b1430; --accent-soft:#22305a; --good:#4fd1a5; --warn-bg:#3a2f12; --warn-ink:#ffd98a;
+    --hdr:#0a0f1e; --hdr-ink:#e8ecf7; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1424; --surface:#161e33; --surface2:#1d2742; --text:#e8ecf7; --muted:#9aa6c4; --line:#2a3556;
+  --accent:#7aa2ff; --accent-ink:#0b1430; --accent-soft:#22305a; --good:#4fd1a5; --warn-bg:#3a2f12; --warn-ink:#ffd98a;
+  --hdr:#0a0f1e; --hdr-ink:#e8ecf7; --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.3);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.75;font-size:16px}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{display:grid;grid-template-columns:304px 1fr;grid-template-rows:104px 1fr 56px;grid-template-areas:"hdr hdr" "side main" "ftr ftr";height:100%}
+/* Header */
+header{grid-area:hdr;background:var(--hdr);color:var(--hdr-ink);display:flex;align-items:center;gap:18px;padding:0 18px;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;min-width:0;cursor:pointer;background:none;border:0;color:inherit;text-align:left;padding:0}
+.logo{width:72px;height:72px;border-radius:18px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font:700 25px/1 "Inter",sans-serif;letter-spacing:.5px;flex:none}
+.brand b{display:block;font-size:34px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{display:block;font-size:20px;opacity:.7;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spacer{flex:1}
+.search{position:relative;width:min(320px,34vw)}
+.search input{width:100%;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;padding:0 12px 0 36px;font:inherit;font-size:14px}
+.search input::placeholder{color:rgba(255,255,255,.55)}
+.search input:focus{outline:2px solid var(--accent);background:rgba(255,255,255,.14)}
+.search svg{position:absolute;left:10px;top:10px;width:18px;height:18px;opacity:.7}
+.ibtn{width:38px;height:38px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:inherit;display:grid;place-items:center;flex:none}
+.ibtn:hover{background:rgba(255,255,255,.18)}
+.ibtn svg{width:19px;height:19px}
+#menuBtn{display:none}
+/* Sidebar */
+aside{grid-area:side;background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;padding:12px 10px 20px}
+.nav-home,.lesson-btn,.sec-btn{width:100%;border:0;background:none;text-align:left;display:flex;align-items:center;gap:10px;border-radius:10px;padding:9px 10px;color:var(--text)}
+.nav-home{font-weight:600;margin-bottom:6px}
+.nav-home svg{width:18px;height:18px;color:var(--accent);flex:none}
+.nav-home:hover,.lesson-btn:hover,.sec-btn:hover{background:var(--surface2)}
+.nav-label{font-size:12px;color:var(--muted);padding:10px 10px 4px;font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.lesson-btn{font-weight:600;font-size:14px;line-height:1.5;align-items:flex-start}
+.lnum{width:26px;height:26px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font:700 12px/1 "Inter",sans-serif;flex:none;margin-top:1px}
+.ltxt{flex:1;min-width:0}
+.chev{width:16px;height:16px;flex:none;color:var(--muted);transition:transform .18s;margin-top:5px}
+.lesson.open .chev{transform:rotate(90deg)}
+.lesson.active>.lesson-btn{background:var(--accent-soft)}
+.secs{display:none;margin:2px 0 6px 18px;padding-left:12px;border-left:2px solid var(--line)}
+.lesson.open .secs{display:block}
+.sec-btn{font-size:13.5px;line-height:1.55;padding:6px 8px;align-items:flex-start;color:var(--muted)}
+.sec-btn .k{font:600 12px/1.8 "Inter",sans-serif;color:var(--accent);flex:none;min-width:30px}
+.sec-btn.active{background:var(--accent);color:var(--accent-ink)}
+.sec-btn.active .k{color:var(--accent-ink)}
+/* Main */
+main{grid-area:main;overflow-y:auto;padding:22px clamp(16px,3vw,36px) 32px;scroll-behavior:smooth}
+.crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.crumbs button{border:0;background:none;color:var(--accent);padding:0;font-size:13px}
+.crumbs button:hover{text-decoration:underline}
+.crumbs svg{width:12px;height:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(18px,2.6vw,32px)}
+h1.stitle{font-size:clamp(20px,2.4vw,28px);line-height:1.5;margin:0 0 4px;font-weight:700}
+.ssub{color:var(--muted);margin:0 0 18px}
+.cols{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+.cols.has-img{grid-template-columns:minmax(0,1fr) minmax(220px,340px)}
+.txt h3{font-size:17px;margin:18px 0 6px;color:var(--accent);line-height:1.6}
+.txt h3:first-child{margin-top:0}
+.txt p{margin:8px 0}
+.txt ul{margin:6px 0 10px;padding-left:22px}
+.txt li{margin:7px 0}
+.txt li::marker{color:var(--accent)}
+.term{font-weight:600}
+.figure{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;position:sticky;top:0}
+.figure img{display:block;width:100%;height:auto;border-radius:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:6px 0 16px}
+.ncard{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ncard .n{font:700 22px/1 "Inter",sans-serif;color:var(--accent)}
+.ncard h4{margin:8px 0 4px;font-size:16px;line-height:1.55}
+.ncard p{margin:0;color:var(--muted);font-size:15px}
+.take{display:flex;gap:12px;align-items:flex-start;background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:14px 16px;margin-top:18px}
+.take svg{width:22px;height:22px;flex:none;margin-top:3px}
+details.notes{margin-top:18px;border-top:1px dashed var(--line);padding-top:12px;color:var(--muted);font-size:14.5px}
+details.notes summary{cursor:pointer;font-weight:600;color:var(--text)}
+/* Home / cover / toc */
+.hero{background:linear-gradient(135deg,#1c3a8f,#2f5fd0 60%,#4a7bef);color:#fff;border-radius:18px;padding:clamp(20px,3vw,34px);box-shadow:var(--shadow)}
+.hero h1{margin:0 0 6px;font-size:clamp(22px,3vw,32px);line-height:1.5}
+.hero p{margin:0;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.stat{background:rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;min-width:110px}
+.stat b{display:block;font:700 22px/1.3 "Inter",sans-serif}
+.stat span{font-size:13px;opacity:.9}
+.sectionh{margin:26px 0 12px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.lcard{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:8px;box-shadow:var(--shadow);transition:transform .15s,border-color .15s}
+.lcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+.lcard .top{display:flex;align-items:center;justify-content:space-between}
+.lcard .badge{font:700 12px/1 "Inter",sans-serif;color:var(--accent);background:var(--accent-soft);padding:6px 10px;border-radius:999px}
+.lcard h3{margin:0;font-size:16px;line-height:1.6}
+.lcard p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.65}
+.go{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none;border:0}
+.go svg{width:17px;height:17px}
+.lcard .meta{font-size:12.5px;color:var(--muted);margin-top:auto}
+.cover{display:grid;grid-template-columns:1fr;gap:22px}
+.cover.has-img{grid-template-columns:minmax(0,1.3fr) minmax(220px,1fr)}
+.cover .uni{color:var(--muted);font-size:14px;line-height:1.7}
+.cover h1{margin:10px 0 2px;font-size:clamp(22px,2.8vw,32px);line-height:1.55}
+.cover .en{color:var(--accent);font-weight:600;margin:0 0 10px}
+.cover .badge{display:inline-block;background:var(--accent);color:var(--accent-ink);font-weight:700;border-radius:999px;padding:3px 14px;font-size:14px}
+.cover .who{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:14.5px}
+.toc{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.toc li button{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.toc li button:hover{border-color:var(--accent);background:var(--accent-soft)}
+.toc .tt{flex:1;min-width:0}
+.thanks{text-align:center}
+.thanks img{max-width:100%;height:auto;border-radius:12px}
+.res{display:grid;gap:8px;margin-top:12px}
+.res button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:flex;gap:12px;align-items:center}
+.res button:hover{border-color:var(--accent)}
+.res small{color:var(--muted);display:block;line-height:1.5}
+.pill{font:600 12px/1 "Inter",sans-serif;background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:5px 9px;flex:none}
+/* Footer */
+footer{grid-area:ftr;background:var(--surface);border-top:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 18px;font-size:13px;color:var(--muted);z-index:5;position:relative}
+.fl{min-width:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fc{display:flex;align-items:center;gap:10px;flex:none}
+.arrow{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);display:grid;place-items:center;color:var(--text)}
+.arrow:hover:not(:disabled){background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.arrow:disabled{opacity:.35;cursor:default}
+.arrow svg{width:18px;height:18px}
+.pg{font:600 14px/1 "Inter",sans-serif;color:var(--text);min-width:78px;text-align:center}
+.fr{flex:1;display:flex;justify-content:flex-end;align-items:center;gap:10px;min-width:0}
+.bar{width:min(180px,100%);height:6px;border-radius:99px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scrim{display:none}
+@media (max-width:900px){
+  .app{grid-template-columns:1fr;grid-template-areas:"hdr" "main" "ftr"}
+  #menuBtn{display:grid}
+  aside{position:fixed;top:calc(104px + env(safe-area-inset-top,0px));bottom:calc(56px + env(safe-area-inset-bottom,0px));left:0;width:min(86vw,320px);z-index:20;transform:translateX(-102%);transition:transform .2s;box-shadow:var(--shadow)}
+  .app.menu aside{transform:none}
+  .app.menu .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:15}
+  .search{width:auto;flex:1}
+  .brand small,.fl,.bar{display:none}
+  .brand b{font-size:26px}
+  .cols.has-img,.cover.has-img{grid-template-columns:1fr}
+  .figure{position:static}
+  .fr{display:none}.fc{flex:1;justify-content:center}
+}
+@media (max-width:560px){ .brand b{font-size:13.5px} .brand div{display:none} }
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* ===== Tasks ===== */
+.paper{background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:clamp(16px,2.6vw,30px);max-width:900px;margin:0 auto}
+.pb{margin:0 0 14px}
+.th{border-bottom:2px solid var(--accent);padding-bottom:14px;text-align:center}
+.uni2{color:var(--muted);font-size:13.5px}
+.th h1{margin:6px 0 6px;font-size:clamp(20px,2.4vw,26px);line-height:1.5}
+.th .en{color:var(--accent);font-size:.62em;font-weight:600}
+.ptsb{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 16px;font-weight:700;font-size:14px}
+.frow{display:grid;grid-template-columns:1.2fr 1.4fr .9fr;gap:10px;margin-top:14px;text-align:left}
+.frow label{display:flex;flex-direction:column;font-size:13px;color:var(--muted);gap:2px}
+.paper input,.paper textarea{font:inherit;font-size:15px;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;width:100%}
+.paper textarea{resize:vertical;line-height:1.7}
+.paper input:focus,.paper textarea:focus{outline:2px solid var(--accent)}
+.qa{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.qt{margin-bottom:8px;line-height:1.7}
+.lt,.pp{font:600 11.5px/1 var(--font);background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 8px;margin:0 6px;white-space:nowrap;display:inline-block}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt,.rb{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 10px;line-height:1.6}
+.opt:hover:not(:disabled),.rb:hover{border-color:var(--accent)}
+.opt.sel,.rb.sel{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.opt.ok{background:#d9f4e8;border-color:#0f7b5f;color:#0b3d2f}
+.opt.bad{background:#fde1e1;border-color:#c0392b;color:#5a1510}
+.rbs{display:flex;gap:8px;flex-wrap:wrap}.rb{min-width:92px;text-align:center}
+.sh{font-size:17px;font-weight:700;color:var(--accent);margin:20px 0 8px}
+.brief{background:var(--accent-soft);border-radius:12px;padding:12px 16px;line-height:1.8}
+.score{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--warn-bg);color:var(--warn-ink);border-radius:12px;padding:12px 16px;font-weight:700}
+.score input{width:90px;text-align:center;color:#16203a;background:#fff}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:900px;margin:14px auto 0}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:600}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.tbtn.active{background:var(--accent-soft)}
+.pdfstage{position:fixed;left:-10000px;top:0;width:794px;--surface:#fff;--surface2:#f3f5fa;--text:#16203a;--muted:#5b6784;--line:#cfd6e6;--accent:#2f5fd0;--accent-ink:#fff;--accent-soft:#e4ecff;--warn-bg:#fff4dc;--warn-ink:#6b4a00;background:#fff;color:#16203a;line-height:1.75}
+.pdfstage .paper{border:0;box-shadow:none;border-radius:0;max-width:none;margin:0;padding:0}
+.pv{border-bottom:1px solid var(--line);padding:2px 4px;min-height:28px;white-space:pre-wrap;line-height:1.7;font-size:15px;text-align:left}
+.pv.big{border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:#fff}
+@media(max-width:700px){.frow{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
+
+.code{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:14px 16px;overflow-x:auto;font:13.5px/1.65 ui-monospace,Menlo,Consolas,monospace;margin:10px 0;white-space:pre;direction:ltr;text-align:left}.code code{font:inherit}
+
+.runbox{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:12px 0;background:var(--surface)}
+.runh{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--accent);color:var(--accent-ink);padding:8px 14px;font-weight:700;font-size:14px}
+.runh button{background:rgba(255,255,255,.2);color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:4px 12px;font-weight:600}
+.runbox iframe{display:block;width:100%;height:320px;border:0;background:#fff;resize:vertical}
+.con{margin:0;padding:10px 14px;background:#0f172a;color:#a7f3d0;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;max-height:200px;overflow:auto;direction:ltr;text-align:left}
+.conh{background:#1e293b;color:#cbd5e1;font:600 12px/1 "Inter",sans-serif;padding:7px 14px}
+
+/* ===== Responsive + iOS ===== */
+:root{--hh:104px;--fh:56px;--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);padding:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{height:100%;height:100dvh;scroll-padding-top:0}
+body{overflow:hidden;overflow-wrap:break-word;-webkit-tap-highlight-color:transparent}
+button,summary,.search{touch-action:manipulation}
+.app{grid-template-columns:304px minmax(0,1fr);grid-template-rows:calc(var(--hh) + var(--st)) minmax(0,1fr) calc(var(--fh) + var(--sb))}
+header{min-width:0;padding:var(--st) calc(18px + var(--sr)) 0 calc(18px + var(--sl))}
+footer{min-width:0;padding:0 calc(18px + var(--sr)) var(--sb) calc(18px + var(--sl))}
+aside{padding-left:calc(10px + var(--sl));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+main{min-width:0;padding-right:calc(clamp(16px,3vw,36px) + var(--sr));-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.card,.txt,.cols>*,.cover>*,.runbox{min-width:0}
+img,iframe,video{max-width:100%}
+.code{-webkit-overflow-scrolling:touch}
+.cards{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+.search input,.paper input,.paper textarea{font-size:16px;-webkit-appearance:none;appearance:none}
+.brand b{font-size:clamp(20px,2.6vw,34px)}
+.brand small{font-size:clamp(13px,1.5vw,20px)}
+.runh{flex-wrap:wrap}
+@media (min-width:901px) and (max-width:1180px){
+  .app{grid-template-columns:260px minmax(0,1fr)}
+  .cols.has-img,.cover.has-img{grid-template-columns:minmax(0,1fr)}
+  .figure{position:static}
+}
+@media (max-width:900px){
+  :root{--hh:72px}
+  .app{grid-template-columns:minmax(0,1fr)}
+  .logo{width:48px;height:48px;border-radius:12px;font-size:17px}
+  header{gap:10px}
+  .spacer{display:none}
+  .search{min-width:0}
+  aside{top:calc(var(--hh) + var(--st));bottom:calc(var(--fh) + var(--sb));width:min(calc(86vw + var(--sl)),calc(320px + var(--sl)));visibility:hidden;transition:transform .2s,visibility .2s}
+  .app.menu aside{visibility:visible}
+  .ibtn,.arrow{width:44px;height:44px}
+  .search input{height:44px}
+  .sec-btn,.lesson-btn,.nav-home{min-height:44px}
+}
+@media (max-width:560px){
+  .brand b{font-size:13.5px}
+  header{gap:8px;padding-left:calc(10px + var(--sl));padding-right:calc(10px + var(--sr))}
+  main{padding:14px calc(12px + var(--sr)) 24px calc(12px + var(--sl))}
+  .card,.paper{padding:14px}
+  .txt ul{padding-left:18px}
+  .code{font-size:12.5px;padding:12px}
+  .score{flex-wrap:wrap}
+}
+@media (max-width:360px){ .brand{display:none} }
+@media (max-height:500px) and (orientation:landscape){
+  :root{--hh:56px;--fh:48px}
+  .logo{width:40px;height:40px;font-size:15px;border-radius:10px}
+  .brand b{font-size:18px}.brand small{display:none}
+  .arrow{width:40px;height:40px}
+  .figure{position:static}
+}
+.lnum,.stat b,.pill,.pg{font-family:var(--font)}
+.lnum{font-size:13px}
+.lesson button:disabled,.lcard:disabled{opacity:.5;cursor:not-allowed;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header>
+    <button class="ibtn" id="menuBtn" aria-label="បើកម៉ឺនុយ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <button class="brand" id="brand" aria-label="ទំព័រដើម">
+      <span class="logo">WD2</span>
+      <div><b>ការរចនាគេហទំព័រ II</b><small>Web Design II · សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ</small></div>
+    </button>
+    <span class="spacer"></span>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ស្វែងរកមេរៀន…" aria-label="ស្វែងរកមេរៀន" autocomplete="off">
+    </label>
+    <button class="ibtn" id="themeBtn" aria-label="ប្តូរពណ៌ផ្ទៃ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+  </header>
+  <aside id="side" aria-label="បញ្ជីមេរៀន"></aside>
+  <main id="main" tabindex="-1"></main>
+  <footer>
+    <div class="fl" id="fl">សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ · វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន · លោកគ្រូ ហ៊ុយ ចំរើន</div>
+    <div class="fc">
+      <button class="arrow" id="prev" aria-label="ស្លាយមុន"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+      <span class="pg" id="pg">–</span>
+      <button class="arrow" id="next" aria-label="ស្លាយបន្ទាប់"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+    </div>
+    <div class="fr"><div class="bar"><i id="bar"></i></div></div>
+  </footer>
+  <div class="scrim" id="scrim"></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+const DATA={"slides":[{"i":1,"kind":"map"},{"i":2,"kind":"cover","lesson":1,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ១","HTML5 Semantic និង CSS3 កម្រិតខ្ពស់","(HTML5 Semantic & Advanced CSS3)","Semantic Tags, CSS Variables, Transition, Transform និង Animation","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":3,"kind":"toc","title":"មាតិការ","lesson":1,"toc":[{"t":"១.១ ទ្រឹស្តី៖ HTML5 Semantic និង CSS3 កម្រិតខ្ពស់","go":4},{"t":"១.២ អនុវត្ត Code៖ Semantic Layout និង CSS Animation (មានលទ្ធផល)","go":5},{"t":"១.៣ លំហាត់អនុវត្ត៖ Semantic Layout និង CSS Animation","go":6}]},{"kind":"content","title":"១.១ ទ្រឹស្តី៖ HTML5 Semantic និង CSS3 កម្រិតខ្ពស់","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. HTML5 Semantic Tags","k":"h"},{"t":"Semantic Tag ប្រាប់អត្ថន័យនៃខ្លឹមសារ ជំនួស <div> ទទេ ធ្វើឱ្យកូដងាយអាន និង SEO ល្អ។","k":"p"},{"t":"header, nav, main៖ ក្បាលទំព័រ ម៉ឺនុយ និងខ្លឹមសារចម្បង","k":"bu"},{"t":"section, article, aside, footer៖ ផ្នែកប្រធានបទ ខ្លឹមសារឯករាជ្យ ព័ត៌មានបន្ថែម និងកំពូលទំព័រខាងក្រោម","k":"bu"},{"t":"២. CSS3 កម្រិតខ្ពស់","k":"h"},{"t":"CSS Variables៖ --main: #2f5fd0 ហើយហៅដោយ var(--main) ប្តូរម្តងបានទូទាំងទំព័រ","k":"bu"},{"t":"Transition៖ ប្តូរតម្លៃរលូនពេល hover ឧ. transition: transform .3s","k":"bu"},{"t":"Transform៖ translate, scale, rotate","k":"bu"},{"t":"Animation៖ @keyframes កំណត់ជំហាន ហើយប្រើ animation: name 2s infinite","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":":root { --main: #2f5fd0; }\na { color: var(--main); transition: transform .3s; }\na:hover { transform: scale(1.2); }","k":"code"},{"t":".pulse { animation: pulse 1.5s infinite; }\n@keyframes pulse { 50% { transform: scale(1.25); } }","k":"code"}],"lesson":1,"sec":"១.១","i":4},{"kind":"content","title":"១.២ អនុវត្ត Code៖ Semantic Layout និង CSS Animation","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Semantic Layout និង CSS Animation","k":"h"},{"t":"បង្កើតប្លង់ Semantic ប្រើ CSS Variables, Transition និង @keyframes។ ដាក់ mouse លើកាតដើម្បីមើលលទ្ធផល។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Semantic + CSS3<\/title>\n<style>\n:root{--main:#2f5fd0;--soft:#e4ecff}\nbody{margin:0;font-family:sans-serif}\nheader,footer{background:var(--main);color:#fff;padding:14px;text-align:center}\nnav{background:var(--soft);padding:8px 16px}\nmain{display:flex;gap:16px;padding:16px}\narticle{flex:1;border:1px solid var(--main);padding:12px;transition:transform .3s}\narticle:hover{transform:translateY(-6px) scale(1.03)}\naside{width:140px;background:var(--soft);padding:12px}\n.pulse{display:inline-block;animation:pulse 1.5s infinite}\n@keyframes pulse{50%{transform:scale(1.3)}}\n<\/style>\n<\/head>\n<body>\n<header><h1>ហាងកាហ្វេ <span class=\"pulse\">☕<\/span><\/h1><\/header>\n<nav><a href=\"#\">ទំព័រដើម<\/a> | <a href=\"#\">ទំនាក់ទំនង<\/a><\/nav>\n<main>\n  <article><h2>មុខម្ហូបថ្មី<\/h2><p>ដាក់ mouse លើកាតនេះ។<\/p><\/article>\n  <aside>ម៉ោងបើក ៧:០០–១៨:០០<\/aside>\n<\/main>\n<footer>&copy; 2026 ហាងកាហ្វេ<\/footer>\n<\/body>\n<\/html>","k":"run"}],"lesson":1,"sec":"១.២","i":5},{"kind":"content","title":"១.៣ លំហាត់អនុវត្ត៖ Semantic Layout និង CSS Animation","sub":"លំហាត់ · Exercise","paras":[{"t":"Semantic Layout និង CSS Animation","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរប្លង់ header, nav, main, article, aside, footer តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែម <article> ទី ២ ប្តូរ --main ជាពណ៌ផ្សេង ហើយបន្ថែម animation: spin លើរូបតំណាង","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ក្បាល/ជើងទំព័រពណ៌ខៀវ, កាតលោតឡើងបន្តិចពេល hover, និងរូប ☕ ពង្រីក-បង្រួមជាបន្តបន្ទាប់","k":"bu"}],"lesson":1,"sec":"១.៣","i":6},{"i":7,"kind":"thanks","lesson":1},{"i":8,"kind":"cover","lesson":2,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ២","ប្លង់ទំនើបដោយ CSS Grid និង Responsive","(Modern Layout with CSS Grid & Responsive)","grid-template-columns, gap, auto-fit, Grid Areas និង Media Queries","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":9,"kind":"toc","title":"មាតិការ","lesson":2,"toc":[{"t":"២.១ ទ្រឹស្តី៖ ប្លង់ទំនើបដោយ CSS Grid និង Responsive","go":10},{"t":"២.២ អនុវត្ត Code៖ Grid Layout ដែល Responsive (មានលទ្ធផល)","go":11},{"t":"២.៣ លំហាត់អនុវត្ត៖ Grid Layout ដែល Responsive","go":12}]},{"kind":"content","title":"២.១ ទ្រឹស្តី៖ ប្លង់ទំនើបដោយ CSS Grid និង Responsive","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. CSS Grid","k":"h"},{"t":"Grid ជាប្លង់ពីរវិមាត្រ គ្រប់គ្រងទាំងជួរឈរ និងជួរដេកក្នុងពេលតែមួយ។","k":"p"},{"t":"grid-template-columns៖ កំណត់ជួរឈរ ឧ. repeat(3, 1fr) = ៣ ជួរស្មើគ្នា","k":"bu"},{"t":"gap៖ គម្លាតរវាងក្រឡា","k":"bu"},{"t":"auto-fit + minmax()៖ repeat(auto-fit, minmax(200px, 1fr)) ប្តូរចំនួនជួរតាមអេក្រង់","k":"bu"},{"t":"grid-template-areas៖ ដាក់ឈ្មោះតំបន់ header, sidebar, main, footer","k":"bu"},{"t":"២. Responsive និង Media Queries","k":"h"},{"t":"Viewport Meta៖ width=device-width, initial-scale=1 ចាំបាច់","k":"bu"},{"t":"Mobile-First៖ សរសេរសម្រាប់ទូរស័ព្ទមុន រួចពង្រីកដោយ @media (min-width: 768px)","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":".grid { display: grid; gap: 12px;\n  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }","k":"code"},{"t":".page { grid-template-areas: \"h h\" \"s m\" \"f f\"; }\n@media (max-width: 600px) { .page { display: block; } }","k":"code"}],"lesson":2,"sec":"២.១","i":10},{"kind":"content","title":"២.២ អនុវត្ត Code៖ Grid Layout ដែល Responsive","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Grid Layout ដែល Responsive","k":"h"},{"t":"បង្កើត Dashboard ដោយ grid-template-areas និងកាត auto-fit។ សាកទាញបង្រួមបង្អួចលទ្ធផល (ជ្រុងខាងក្រោម) ដើម្បីមើលការផ្លាស់ប្តូរ។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CSS Grid<\/title>\n<style>\nbody{margin:0;font-family:sans-serif}\n.page{display:grid;grid-template-columns:150px 1fr;grid-template-areas:\"h h\" \"s m\" \"f f\";gap:10px;padding:10px}\nheader{grid-area:h}aside{grid-area:s}main{grid-area:m}footer{grid-area:f}\nheader,aside,footer{background:#dbeafe;padding:12px}\n.cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}\n.cards div{background:#93c5fd;padding:24px 8px;text-align:center}\n@media (max-width:480px){.page{grid-template-columns:1fr;grid-template-areas:\"h\" \"m\" \"s\" \"f\"}}\n<\/style>\n<\/head>\n<body>\n<div class=\"page\">\n  <header>Header<\/header>\n  <aside>Sidebar<\/aside>\n  <main class=\"cards\"><div>កាត ១<\/div><div>កាត ២<\/div><div>កាត ៣<\/div><div>កាត ៤<\/div><\/main>\n  <footer>Footer<\/footer>\n<\/div>\n<\/body>\n<\/html>","k":"run"}],"lesson":2,"sec":"២.២","i":11},{"kind":"content","title":"២.៣ លំហាត់អនុវត្ត៖ Grid Layout ដែល Responsive","sub":"លំហាត់ · Exercise","paras":[{"t":"Grid Layout ដែល Responsive","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរប្លង់ Grid Areas និងកាត auto-fit តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមកាតទី ៥-៦ ហើយបន្ថែម Breakpoint 992px ឱ្យ Sidebar ធំជាង","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ អេក្រង់ធំ មាន Sidebar ឆ្វេង និងកាតតម្រៀបជាជួរ; អេក្រង់តូច (<480px) ប្លង់ក្លាយជា ១ ជួរឈរ","k":"bu"}],"lesson":2,"sec":"២.៣","i":12},{"i":13,"kind":"thanks","lesson":2},{"i":14,"kind":"cover","lesson":3,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៣","Bootstrap 5 Grid ស្មុគស្មាញ និង Customization","(Advanced Bootstrap 5 Grid & Customization)","Multi-column, Nested Grid, Utilities និង CSS Variables","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":15,"kind":"toc","title":"មាតិការ","lesson":3,"toc":[{"t":"៣.១ ទ្រឹស្តី៖ Bootstrap 5 Grid ស្មុគស្មាញ និង Customization","go":16},{"t":"៣.២ អនុវត្ត Code៖ Multi-column, Nested Grid និង Utilities (មានលទ្ធផល)","go":17},{"t":"៣.៣ លំហាត់អនុវត្ត៖ Multi-column, Nested Grid និង Utilities","go":18}]},{"kind":"content","title":"៣.១ ទ្រឹស្តី៖ Bootstrap 5 Grid ស្មុគស្មាញ និង Customization","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. Bootstrap Grid","k":"h"},{"t":"ភ្ជាប់ Bootstrap 5.3 តាម CDN ហើយប្រើរចនាសម្ព័ន្ធ .container → .row → .col-*។","k":"p"},{"t":"១២ ជួរឈរ៖ col-6 + col-6 = ពេញជួរ","k":"bu"},{"t":"Multi-column៖ class=\"col-12 col-md-6 col-lg-4\" = ១/២/៣ ជួរតាមអេក្រង់","k":"bu"},{"t":"Nested Grid៖ ដាក់ .row ថ្មីក្នុង .col មួយ","k":"bu"},{"t":"g-3៖ Gutter (គម្លាតរវាងជួរ)","k":"bu"},{"t":"២. Utilities និង Customization","k":"h"},{"t":"Utilities៖ m-3, p-2, d-flex, justify-content-between, text-center, bg-primary","k":"bu"},{"t":"Custom CSS៖ ភ្ជាប់ CSS របស់អ្នកក្រោយ Bootstrap ហើយ Override ដោយ CSS Variables (--bs-primary)","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"<div class=\"row g-3\">\n  <div class=\"col-12 col-md-6 col-lg-4\">...<\/div>\n<\/div>","k":"code"},{"t":":root { --bs-primary: #7c3aed; --bs-primary-rgb: 124,58,237; }","k":"code"}],"lesson":3,"sec":"៣.១","i":16},{"kind":"content","title":"៣.២ អនុវត្ត Code៖ Multi-column, Nested Grid និង Utilities","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Multi-column, Nested Grid និង Utilities","k":"h"},{"t":"ប្រើ Grid ៣ កម្រិត (១/២/៣ ជួរ) Nested Grid និងកែពណ៌ primary ដោយ CSS Variables។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Bootstrap Grid<\/title>\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n<style>:root{--bs-primary:#7c3aed;--bs-primary-rgb:124,58,237}.btn-primary{--bs-btn-bg:#7c3aed;--bs-btn-border-color:#7c3aed}<\/style>\n<\/head>\n<body>\n<div class=\"container my-3\">\n  <div class=\"p-3 mb-3 bg-primary text-white text-center\">Bootstrap Grid<\/div>\n  <div class=\"row g-3 text-center\">\n    <div class=\"col-12 col-md-6 col-lg-4\"><div class=\"p-3 bg-light border\">ជួរ ១<\/div><\/div>\n    <div class=\"col-12 col-md-6 col-lg-4\"><div class=\"p-3 bg-light border\">ជួរ ២<\/div><\/div>\n    <div class=\"col-12 col-lg-4\">\n      <div class=\"p-2 bg-light border\">Nested\n        <div class=\"row g-2 mt-1\"><div class=\"col-6\"><div class=\"p-2 bg-primary text-white\">A<\/div><\/div><div class=\"col-6\"><div class=\"p-2 bg-secondary text-white\">B<\/div><\/div><\/div>\n      <\/div>\n    <\/div>\n  <\/div>\n  <button class=\"btn btn-primary mt-3\">ប៊ូតុងពណ៌ស្វាយ<\/button>\n<\/div>\n<\/body>\n<\/html>","k":"run"}],"lesson":3,"sec":"៣.២","i":17},{"kind":"content","title":"៣.៣ លំហាត់អនុវត្ត៖ Multi-column, Nested Grid និង Utilities","sub":"លំហាត់ · Exercise","paras":[{"t":"Multi-column, Nested Grid និង Utilities","k":"h"},{"t":"ជំហានអនុវត្ត៖ ភ្ជាប់ Bootstrap CDN ហើយសរសេរ Grid ១/២/៣ ជួរ តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមជួរទី ៤ ជាមួយ Nested Grid ៣ ជួរ និងសាក m-3, p-2, d-flex, justify-content-between","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ បង្រួមអេក្រង់ ជួរប្តូរ ៣ → ២ → ១ ហើយប៊ូតុង និងរបារ ជាពណ៌ស្វាយ","k":"bu"}],"lesson":3,"sec":"៣.៣","i":18},{"i":19,"kind":"thanks","lesson":3},{"i":20,"kind":"cover","lesson":4,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៤","Bootstrap 5 Interactive Components","(Bootstrap 5 Interactive Components)","Modal, Carousel, Accordion, Dropdown, Offcanvas និង Floating Labels","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":21,"kind":"toc","title":"មាតិការ","lesson":4,"toc":[{"t":"៤.១ ទ្រឹស្តី៖ Bootstrap 5 Interactive Components","go":22},{"t":"៤.២ អនុវត្ត Code៖ Modal, Carousel, Accordion និង Offcanvas (មានលទ្ធផល)","go":23},{"t":"៤.៣ លំហាត់អនុវត្ត៖ Modal, Carousel, Accordion និង Offcanvas","go":24}]},{"kind":"content","title":"៤.១ ទ្រឹស្តី៖ Bootstrap 5 Interactive Components","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. Interactive Components","k":"h"},{"t":"Component ដំណើរការដោយ bootstrap.bundle.min.js ហើយត្រូវតាមរចនាសម្ព័ន្ធ HTML ដែល Bootstrap កំណត់។","k":"p"},{"t":"Modal៖ data-bs-toggle=\"modal\" data-bs-target=\"#id\"","k":"bu"},{"t":"Carousel៖ carousel-inner > carousel-item active","k":"bu"},{"t":"Accordion៖ accordion-item > accordion-button (data-bs-toggle=\"collapse\")","k":"bu"},{"t":"Dropdown៖ dropdown-toggle + dropdown-menu","k":"bu"},{"t":"Offcanvas៖ បន្ទះរអិលចូលពីខាង (data-bs-toggle=\"offcanvas\")","k":"bu"},{"t":"២. Form ជាមួយ Floating Labels","k":"h"},{"t":"form-floating៖ ដាក់ <input class=\"form-control\"> មុន <label> ឱ្យ Label អណ្តែត","k":"bu"},{"t":"Form Validation៖ needs-validation, was-validated និង invalid-feedback","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"<button class=\"btn btn-primary\" data-bs-toggle=\"modal\"\n  data-bs-target=\"#m\">បើក<\/button>","k":"code"},{"t":"<div class=\"form-floating\">\n  <input id=\"e\" class=\"form-control\" placeholder=\"Email\">\n  <label for=\"e\">Email<\/label>\n<\/div>","k":"code"}],"lesson":4,"sec":"៤.១","i":22},{"kind":"content","title":"៤.២ អនុវត្ត Code៖ Modal, Carousel, Accordion និង Offcanvas","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Modal, Carousel, Accordion និង Offcanvas","k":"h"},{"t":"ប្រមូល Components ទាំងអស់ក្នុងទំព័រតែមួយ។ ចុចប៊ូតុងនីមួយៗដើម្បីសាកល្បងអន្តរកម្ម។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Bootstrap Components<\/title>\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n<\/head>\n<body class=\"p-3\">\n<button class=\"btn btn-primary\" data-bs-toggle=\"modal\" data-bs-target=\"#m\">Modal<\/button>\n<button class=\"btn btn-outline-secondary\" data-bs-toggle=\"offcanvas\" data-bs-target=\"#o\">Offcanvas<\/button>\n<div class=\"dropdown d-inline\"><button class=\"btn btn-light dropdown-toggle\" data-bs-toggle=\"dropdown\">Dropdown<\/button><ul class=\"dropdown-menu\"><li><a class=\"dropdown-item\" href=\"#\">ធាតុ ១<\/a><\/li><li><a class=\"dropdown-item\" href=\"#\">ធាតុ ២<\/a><\/li><\/ul><\/div>\n<div id=\"c\" class=\"carousel slide my-3\" data-bs-ride=\"carousel\"><div class=\"carousel-inner\">\n  <div class=\"carousel-item active\"><div class=\"bg-primary text-white text-center p-5\">ស្លាយ ១<\/div><\/div>\n  <div class=\"carousel-item\"><div class=\"bg-success text-white text-center p-5\">ស្លាយ ២<\/div><\/div><\/div><\/div>\n<div class=\"accordion mb-3\"><div class=\"accordion-item\"><h2 class=\"accordion-header\"><button class=\"accordion-button collapsed\" data-bs-toggle=\"collapse\" data-bs-target=\"#q1\">Bootstrap ជាអ្វី?<\/button><\/h2><div id=\"q1\" class=\"accordion-collapse collapse\"><div class=\"accordion-body\">ជា CSS Framework។<\/div><\/div><\/div><\/div>\n<div class=\"form-floating\"><input id=\"e\" class=\"form-control\" placeholder=\"Email\"><label for=\"e\">Email<\/label><\/div>\n<div class=\"modal fade\" id=\"m\" tabindex=\"-1\"><div class=\"modal-dialog\"><div class=\"modal-content\"><div class=\"modal-header\"><h5 class=\"modal-title\">ព័ត៌មាន<\/h5><button class=\"btn-close\" data-bs-dismiss=\"modal\"><\/button><\/div><div class=\"modal-body\">ជំរាបសួរពី Modal!<\/div><\/div><\/div><\/div>\n<div class=\"offcanvas offcanvas-start\" id=\"o\"><div class=\"offcanvas-header\"><h5>ម៉ឺនុយ<\/h5><button class=\"btn-close\" data-bs-dismiss=\"offcanvas\"><\/button><\/div><div class=\"offcanvas-body\">ខ្លឹមសារ Offcanvas<\/div><\/div>\n<script src=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"><\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":4,"sec":"៤.២","i":23},{"kind":"content","title":"៤.៣ លំហាត់អនុវត្ត៖ Modal, Carousel, Accordion និង Offcanvas","sub":"លំហាត់ · Exercise","paras":[{"t":"Modal, Carousel, Accordion និង Offcanvas","k":"h"},{"t":"ជំហានអនុវត្ត៖ បង្កើត Modal, Carousel, Accordion, Dropdown, Offcanvas និង Floating Label តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមស្លាយទី ៣ ក្នុង Carousel, Accordion ទី ២ និង Alert ជាមួយ Badge","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ចុចប៊ូតុង Modal បង្ហាញប្រអប់, Offcanvas រអិលចូលពីឆ្វេង, Carousel ប្តូរស្លាយស្វ័យប្រវត្តិ, Accordion លាត-បត់","k":"bu"}],"lesson":4,"sec":"៤.៣","i":24},{"i":25,"kind":"thanks","lesson":4},{"i":26,"kind":"cover","lesson":5,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៥","មូលដ្ឋានគ្រឹះ JavaScript និងប្រភេទទិន្នន័យ","(JavaScript Fundamentals & Data Types)","ការភ្ជាប់ JS, let, const, Data Types និង Operators","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":27,"kind":"toc","title":"មាតិការ","lesson":5,"toc":[{"t":"៥.១ ទ្រឹស្តី៖ មូលដ្ឋានគ្រឹះ JavaScript និងប្រភេទទិន្នន័យ","go":28},{"t":"៥.២ អនុវត្ត Code៖ Variables, Data Types និង Operators (មានលទ្ធផល)","go":29},{"t":"៥.៣ លំហាត់អនុវត្ត៖ Variables, Data Types និង Operators","go":30}]},{"kind":"content","title":"៥.១ ទ្រឹស្តី៖ មូលដ្ឋានគ្រឹះ JavaScript និងប្រភេទទិន្នន័យ","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. ការភ្ជាប់ និងអថេរ","k":"h"},{"t":"JavaScript ធ្វើឱ្យគេហទំព័រមានអន្តរកម្ម។ ភ្ជាប់ដោយ <script> ឬឯកសារ <script src=\"app.js\"><\/script> នៅចុង <body>។","k":"p"},{"t":"let៖ អថេរប្តូរតម្លៃបាន","k":"bu"},{"t":"const៖ អថេរថេរ មិនអាចកំណត់តម្លៃថ្មី (ប្រើជាលំនាំដើម)","k":"bu"},{"t":"console.log()៖ បង្ហាញលទ្ធផលក្នុង DevTools Console (F12)","k":"bu"},{"t":"២. ប្រភេទទិន្នន័យ និង Operators","k":"h"},{"t":"Data Types៖ string, number, boolean, null, undefined (ពិនិត្យដោយ typeof)","k":"bu"},{"t":"Operators៖ + - * / %, ប្រៀបធៀប === !==, តក្កវិជ្ជា && || !","k":"bu"},{"t":"Template Literal៖ `សួស្តី ${name}` ដាក់អថេរក្នុងអត្ថបទ","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"const name = \"ដារា\";\nlet score = 85;\nconsole.log(`សួស្តី ${name}`, typeof score);","k":"code"},{"t":"console.log(5 + 3, \"5\" + 3, 10 % 3, 5 === \"5\");","k":"code"}],"lesson":5,"sec":"៥.១","i":28},{"kind":"content","title":"៥.២ អនុវត្ត Code៖ Variables, Data Types និង Operators","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Variables, Data Types និង Operators","k":"h"},{"t":"សរសេរ JavaScript ដំបូង ហើយមើលលទ្ធផលក្នុងផ្ទាំង Console ខាងក្រោម។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>JS Basics<\/title>\n<\/head>\n<body>\n<h3>មូលដ្ឋាន JavaScript<\/h3>\n<p id=\"out\"><\/p>\n<script>\nconst name = \"ដារា\";\nlet score = 85;\nconst pass = score >= 50;\nconsole.log(`សួស្តី ${name}`);\nconsole.log(\"ពិន្ទុ:\", score, typeof score);\nconsole.log(\"5 + 3 =\", 5 + 3, \"| \\\"5\\\" + 3 =\", \"5\" + 3);\nconsole.log(\"10 % 3 =\", 10 % 3, \"| 5 === \\\"5\\\" :\", 5 === \"5\");\nconsole.log(\"ជាប់?\", pass);\ndocument.getElementById(\"out\").textContent = name + \" ទទួលបាន \" + score + \" ពិន្ទុ\";\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":5,"sec":"៥.២","i":29},{"kind":"content","title":"៥.៣ លំហាត់អនុវត្ត៖ Variables, Data Types និង Operators","sub":"លំហាត់ · Exercise","paras":[{"t":"Variables, Data Types និង Operators","k":"h"},{"t":"ជំហានអនុវត្ត៖ បង្កើត index.html និង app.js ភ្ជាប់ដោយ <script src>","k":"bu"},{"t":"លំហាត់៖ ប្តូរ name និង score ជារបស់អ្នក ហើយបន្ថែម console.log ប្រើ typeof លើ boolean និង null","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ Console បង្ហាញ ៥ បន្ទាត់ (សួស្តី, ពិន្ទុ, 8 និង \"53\", 1 និង false, ជាប់? true) ហើយទំព័របង្ហាញ \"ដារា ទទួលបាន 85 ពិន្ទុ\"","k":"bu"}],"lesson":5,"sec":"៥.៣","i":30},{"i":31,"kind":"thanks","lesson":5},{"i":32,"kind":"cover","lesson":6,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៦","លក្ខខណ្ឌ, Loops និង Functions","(Conditions, Loops & Functions)","if...else, switch, for, while, Function, Arrow, Array និង Object","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":33,"kind":"toc","title":"មាតិការ","lesson":6,"toc":[{"t":"៦.១ ទ្រឹស្តី៖ លក្ខខណ្ឌ, Loops និង Functions","go":34},{"t":"៦.២ អនុវត្ត Code៖ Conditions, Loops, Functions, Array និង Object (មានលទ្ធផល)","go":35},{"t":"៦.៣ លំហាត់អនុវត្ត៖ Conditions, Loops, Functions, Array និង Object","go":36}]},{"kind":"content","title":"៦.១ ទ្រឹស្តី៖ លក្ខខណ្ឌ, Loops និង Functions","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. លក្ខខណ្ឌ និងជុំ","k":"h"},{"t":"if...else៖ ជ្រើសផ្លូវតាមលក្ខខណ្ឌ","k":"bu"},{"t":"switch៖ ជ្រើសតាមតម្លៃច្រើនករណី (ត្រូវមាន break)","k":"bu"},{"t":"for និង while៖ ធ្វើកូដម្តងហើយម្តងទៀត","k":"bu"},{"t":"២. Functions, Array និង Object","k":"h"},{"t":"Function Declaration៖ function add(a,b){ return a+b; }","k":"bu"},{"t":"Arrow Function៖ const add = (a,b) => a+b;","k":"bu"},{"t":"Array៖ [10,20,30] មាន push, length, map, filter","k":"bu"},{"t":"Object៖ {name:\"ដារា\", age:20} ចូលប្រើដោយ obj.name","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"const grade = s => s >= 80 ? \"A\" : s >= 50 ? \"C\" : \"F\";\nfor (let i = 1; i <= 3; i++) console.log(i);","k":"code"},{"t":"const nums = [1, 2, 3];\nconsole.log(nums.map(n => n * 2));  // [2,4,6]","k":"code"}],"lesson":6,"sec":"៦.១","i":34},{"kind":"content","title":"៦.២ អនុវត្ត Code៖ Conditions, Loops, Functions, Array និង Object","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Conditions, Loops, Functions, Array និង Object","k":"h"},{"t":"គណនាពិន្ទុសិស្សដោយ Function, Loop, Array និង Object។ លទ្ធផលបង្ហាញក្នុង Console។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>JS Logic<\/title>\n<\/head>\n<body>\n<h3>មើល Console ខាងក្រោម<\/h3>\n<script>\nfunction grade(s) {\n  if (s >= 80) return \"A\";\n  else if (s >= 50) return \"C\";\n  return \"F\";\n}\nconst avg = (a, b) => (a + b) / 2;\nconst students = [\n  { name: \"ដារា\", score: 85 },\n  { name: \"ស្រីនាង\", score: 92 },\n  { name: \"វិបុល\", score: 45 }\n];\nfor (let i = 0; i < students.length; i++) {\n  const s = students[i];\n  console.log((i + 1) + \". \" + s.name + \" = \" + s.score + \" → \" + grade(s.score));\n}\nconst passed = students.filter(s => s.score >= 50).map(s => s.name);\nconsole.log(\"ជាប់:\", passed);\nconsole.log(\"មធ្យមភាគ ២ នាក់ដំបូង:\", avg(85, 92));\nlet n = 3;\nwhile (n > 0) { console.log(\"រាប់ថយក្រោយ\", n); n--; }\nswitch (grade(85)) { case \"A\": console.log(\"ល្អប្រសើរ\"); break; default: console.log(\"ធម្មតា\"); }\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":6,"sec":"៦.២","i":35},{"kind":"content","title":"៦.៣ លំហាត់អនុវត្ត៖ Conditions, Loops, Functions, Array និង Object","sub":"លំហាត់ · Exercise","paras":[{"t":"Conditions, Loops, Functions, Array និង Object","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរ grade(), Array students និង Loop តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមសិស្សទី ៤ សរសេរ Arrow Function រកពិន្ទុខ្ពស់បំផុត និងបង្កើត Object មួយមាន method","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ Console បង្ហាញ \"1. ដារា = 85 → A\", \"2. ស្រីនាង = 92 → A\", \"3. វិបុល = 45 → F\", ជាប់: [\"ដារា\",\"ស្រីនាង\"], មធ្យមភាគ 88.5, រាប់ថយក្រោយ 3-2-1 និង \"ល្អប្រសើរ\"","k":"bu"}],"lesson":6,"sec":"៦.៣","i":36},{"i":37,"kind":"thanks","lesson":6},{"i":38,"kind":"cover","lesson":7,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៧","ការគ្រប់គ្រង DOM","(DOM Manipulation)","querySelector, innerHTML, style និង classList (add/remove/toggle)","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":39,"kind":"toc","title":"មាតិការ","lesson":7,"toc":[{"t":"៧.១ ទ្រឹស្តី៖ ការគ្រប់គ្រង DOM","go":40},{"t":"៧.២ អនុវត្ត Code៖ ជ្រើស និងកែធាតុដោយ DOM (មានលទ្ធផល)","go":41},{"t":"៧.៣ លំហាត់អនុវត្ត៖ ជ្រើស និងកែធាតុដោយ DOM","go":42}]},{"kind":"content","title":"៧.១ ទ្រឹស្តី៖ ការគ្រប់គ្រង DOM","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. DOM ជាអ្វី?","k":"h"},{"t":"DOM (Document Object Model) ជាដើមឈើនៃធាតុ HTML ដែល JavaScript អាចអាន និងកែបាន។","k":"p"},{"t":"querySelector(\"#id\" / \".class\")៖ ជ្រើសធាតុមួយ; querySelectorAll ជ្រើសច្រើន","k":"bu"},{"t":"textContent និង innerHTML៖ កែអត្ថបទ ឬ HTML ក្នុងធាតុ","k":"bu"},{"t":"style៖ កែ CSS ផ្ទាល់ ឧ. el.style.color = \"red\"","k":"bu"},{"t":"classList.add / remove / toggle៖ គ្រប់គ្រង Class (វិធីល្អជាង style)","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"const t = document.querySelector(\"#title\");\nt.textContent = \"ចំណងជើងថ្មី\";\nt.style.color = \"tomato\";","k":"code"},{"t":"box.classList.toggle(\"dark\");\nlist.innerHTML += \"<li>ធាតុថ្មី<\/li>\";","k":"code"}],"lesson":7,"sec":"៧.១","i":40},{"kind":"content","title":"៧.២ អនុវត្ត Code៖ ជ្រើស និងកែធាតុដោយ DOM","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"ជ្រើស និងកែធាតុដោយ DOM","k":"h"},{"t":"ចុចប៊ូតុងដើម្បីប្តូរអត្ថបទ បិទ/បើក Class និងបន្ថែមធាតុទៅក្នុងបញ្ជី។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>DOM<\/title>\n<style>\n.box{padding:14px;border:2px solid #2f5fd0;margin-bottom:10px}\n.dark{background:#16203a;color:#fff}\n<\/style>\n<\/head>\n<body>\n<h3 id=\"title\">ចំណងជើងដើម<\/h3>\n<div id=\"box\" class=\"box\">ប្រអប់សាកល្បង<\/div>\n<button id=\"b1\">ប្តូរអត្ថបទ<\/button>\n<button id=\"b2\">Toggle Dark<\/button>\n<button id=\"b3\">បន្ថែមធាតុ<\/button>\n<ul id=\"list\"><\/ul>\n<script>\nconst title = document.querySelector(\"#title\");\nconst box = document.querySelector(\"#box\");\nconst list = document.querySelector(\"#list\");\nlet n = 0;\ndocument.querySelector(\"#b1\").onclick = () => {\n  title.textContent = \"ចំណងជើងថ្មី\";\n  title.style.color = \"tomato\";\n  console.log(\"បានប្តូរចំណងជើង\");\n};\ndocument.querySelector(\"#b2\").onclick = () => {\n  box.classList.toggle(\"dark\");\n  console.log(\"class =\", box.className);\n};\ndocument.querySelector(\"#b3\").onclick = () => {\n  n++;\n  list.innerHTML += \"<li>ធាតុទី \" + n + \"<\/li>\";\n  console.log(\"ចំនួនធាតុ:\", list.children.length);\n};\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":7,"sec":"៧.២","i":41},{"kind":"content","title":"៧.៣ លំហាត់អនុវត្ត៖ ជ្រើស និងកែធាតុដោយ DOM","sub":"លំហាត់ · Exercise","paras":[{"t":"ជ្រើស និងកែធាតុដោយ DOM","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរប៊ូតុង ៣ និង script តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមប៊ូតុង \"លុបធាតុ\" ដោយប្រើ list.lastElementChild.remove() និងប្តូរពណ៌ប្រអប់ដោយ style.background","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ចុចប៊ូតុង ១ ចំណងជើងប្តូរពណ៌ក្រហម; ប៊ូតុង ២ ប្រអប់ប្តូរងងឹត/ភ្លឺ (Console: class = box dark); ប៊ូតុង ៣ បន្ថែម \"ធាតុទី 1, 2, 3…\"","k":"bu"}],"lesson":7,"sec":"៧.៣","i":42},{"i":43,"kind":"thanks","lesson":7},{"i":44,"kind":"cover","lesson":8,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៨","Event Handling និង Form Validation","(Event Handling & Form Validation)","click, input, submit, keyup និងការផ្ទៀងផ្ទាត់ទិន្នន័យ Form","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":45,"kind":"toc","title":"មាតិការ","lesson":8,"toc":[{"t":"៨.១ ទ្រឹស្តី៖ Event Handling និង Form Validation","go":46},{"t":"៨.២ អនុវត្ត Code៖ Form Validation ដោយ JavaScript (មានលទ្ធផល)","go":47},{"t":"៨.៣ លំហាត់អនុវត្ត៖ Form Validation ដោយ JavaScript","go":48}]},{"kind":"content","title":"៨.១ ទ្រឹស្តី៖ Event Handling និង Form Validation","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. Events","k":"h"},{"t":"Event ជាសកម្មភាពរបស់អ្នកប្រើ ដែលយើងស្តាប់ដោយ addEventListener(event, function)។","k":"p"},{"t":"click, dblclick៖ ចុចប៊ូតុង/ធាតុ","k":"bu"},{"t":"input និង keyup៖ ពេលវាយអក្សរក្នុងប្រអប់","k":"bu"},{"t":"submit៖ ពេលផ្ញើ Form (ប្រើ e.preventDefault() ការពារការផ្ទុកទំព័រឡើងវិញ)","k":"bu"},{"t":"២. Form Validation","k":"h"},{"t":"ពិនិត្យតម្លៃ៖ input.value.trim(), length, ប្រៀបធៀបពាក្យសម្ងាត់","k":"bu"},{"t":"Regex ពិនិត្យអ៊ីមែល៖ /^\\S+@\\S+\\.\\S+$/.test(value)","k":"bu"},{"t":"បង្ហាញសារកំហុសដោយ textContent និងកែ classList (is-invalid)","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"btn.addEventListener(\"click\", () => alert(\"សួស្តី\"));\nname.addEventListener(\"input\", e => console.log(e.target.value));","k":"code"},{"t":"form.addEventListener(\"submit\", e => {\n  e.preventDefault();\n  if (pw.value.length < 6) msg.textContent = \"ខ្លីពេក\";\n});","k":"code"}],"lesson":8,"sec":"៨.១","i":46},{"kind":"content","title":"៨.២ អនុវត្ត Code៖ Form Validation ដោយ JavaScript","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Form Validation ដោយ JavaScript","k":"h"},{"t":"វាយអក្សរដើម្បីឃើញ Event input ហើយចុច \"ចុះឈ្មោះ\" ទាំងទទេ និងត្រឹមត្រូវ ដើម្បីមើលសារ Validation។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Validation<\/title>\n<style>\nbody{font-family:sans-serif;max-width:360px;margin:16px auto}\ninput{display:block;width:100%;padding:8px;margin:4px 0 10px;box-sizing:border-box}\n.err{color:#c0392b;font-size:14px}.ok{color:#0f7b5f;font-weight:700}\n<\/style>\n<\/head>\n<body>\n<form id=\"f\" novalidate>\n  <label>ឈ្មោះ<\/label><input id=\"name\">\n  <label>អ៊ីមែល<\/label><input id=\"email\">\n  <label>ពាក្យសម្ងាត់ (≥ 6)<\/label><input id=\"pw\" type=\"password\">\n  <button type=\"submit\">ចុះឈ្មោះ<\/button>\n  <p id=\"msg\" class=\"err\"><\/p>\n<\/form>\n<script>\nconst f = document.getElementById(\"f\"), msg = document.getElementById(\"msg\");\ndocument.getElementById(\"name\").addEventListener(\"input\", e => console.log(\"កំពុងវាយ:\", e.target.value));\nf.addEventListener(\"submit\", e => {\n  e.preventDefault();\n  const name = f.name.value.trim(), email = f.email.value.trim(), pw = f.pw.value;\n  const errs = [];\n  if (!name) errs.push(\"សូមបញ្ចូលឈ្មោះ\");\n  if (!/^\\S+@\\S+\\.\\S+$/.test(email)) errs.push(\"អ៊ីមែលមិនត្រឹមត្រូវ\");\n  if (pw.length < 6) errs.push(\"ពាក្យសម្ងាត់ខ្លីពេក\");\n  msg.className = errs.length ? \"err\" : \"ok\";\n  msg.innerHTML = errs.length ? errs.join(\"<br>\") : \"ចុះឈ្មោះជោគជ័យ ✔\";\n  console.log(\"submit →\", errs.length ? errs.length + \" កំហុស\" : \"ជោគជ័យ\");\n});\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":8,"sec":"៨.២","i":47},{"kind":"content","title":"៨.៣ លំហាត់អនុវត្ត៖ Form Validation ដោយ JavaScript","sub":"លំហាត់ · Exercise","paras":[{"t":"Form Validation ដោយ JavaScript","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរ Form និង script ផ្ទៀងផ្ទាត់ តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមប្រអប់ \"បញ្ជាក់ពាក្យសម្ងាត់\" ប្រៀបធៀបនឹង pw ហើយបន្ថែម Event keyup រាប់តួអក្សរ","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ចុចចុះឈ្មោះទាំងទទេ បង្ហាញកំហុស ៣ ជួរពណ៌ក្រហម (Console: submit → 3 កំហុស); បំពេញត្រឹមត្រូវ បង្ហាញ \"ចុះឈ្មោះជោគជ័យ ✔\" ពណ៌បៃតង","k":"bu"}],"lesson":8,"sec":"៨.៣","i":48},{"i":49,"kind":"thanks","lesson":8},{"i":50,"kind":"cover","lesson":9,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ៩","សេចក្តីផ្តើម jQuery និង Selectors","(Introduction to jQuery & Selectors)","ភ្ជាប់ jQuery CDN, Syntax $(selector).action() និង DOM Traversal","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":51,"kind":"toc","title":"មាតិការ","lesson":9,"toc":[{"t":"៩.១ ទ្រឹស្តី៖ សេចក្តីផ្តើម jQuery និង Selectors","go":52},{"t":"៩.២ អនុវត្ត Code៖ jQuery Selectors និង DOM Traversal (មានលទ្ធផល)","go":53},{"t":"៩.៣ លំហាត់អនុវត្ត៖ jQuery Selectors និង DOM Traversal","go":54}]},{"kind":"content","title":"៩.១ ទ្រឹស្តី៖ សេចក្តីផ្តើម jQuery និង Selectors","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. jQuery ជាអ្វី?","k":"h"},{"t":"jQuery ជាបណ្ណាល័យ JavaScript ដែលធ្វើឱ្យការគ្រប់គ្រង DOM ខ្លី និងងាយ។ ភ្ជាប់តាម CDN មុន script របស់អ្នក។","k":"p"},{"t":"Syntax៖ $(selector).action() ឧ. $(\"p\").hide()","k":"bu"},{"t":"Document Ready៖ $(function(){ ... }) រង់ចាំ DOM រួចរាល់","k":"bu"},{"t":"Selectors៖ $(\"p\"), $(\".note\"), $(\"#top\"), $(\"ul li:first\")","k":"bu"},{"t":"២. Get/Set និង Traversal","k":"h"},{"t":".text(), .html(), .val()៖ អាន/កែខ្លឹមសារ","k":"bu"},{"t":".css(), .addClass(), .removeClass()៖ កែរចនាប័ទ្ម","k":"bu"},{"t":"Traversal៖ .parent(), .children(), .find(), .siblings(), .next()","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"$(function () {\n  $(\"h1\").text(\"ចំណងជើងថ្មី\").css(\"color\", \"tomato\");\n});","k":"code"},{"t":"$(\"li\").first().addClass(\"hot\");\n$(\"ul\").find(\"li\").length;  // រាប់ធាតុ","k":"code"}],"lesson":9,"sec":"៩.១","i":52},{"kind":"content","title":"៩.២ អនុវត្ត Code៖ jQuery Selectors និង DOM Traversal","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"jQuery Selectors និង DOM Traversal","k":"h"},{"t":"ប្រើ jQuery ជ្រើសធាតុ កែអត្ថបទ/ពណ៌ និងរាប់ធាតុ ដោយចុចប៊ូតុង។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>jQuery Selectors<\/title>\n<style>.hot{background:#fff4dc;font-weight:700}li{margin:3px 0}<\/style>\n<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"><\/script>\n<\/head>\n<body>\n<h3 id=\"t\">jQuery Selectors<\/h3>\n<ul id=\"menu\"><li>ទំព័រដើម<\/li><li>មេរៀន<\/li><li>ទំនាក់ទំនង<\/li><\/ul>\n<button id=\"b1\">កែចំណងជើង<\/button>\n<button id=\"b2\">Highlight ធាតុដំបូង<\/button>\n<button id=\"b3\">រាប់ធាតុ<\/button>\n<script>\n$(function () {\n  $(\"#b1\").click(function () {\n    $(\"#t\").text(\"jQuery ដំណើរការ!\").css(\"color\", \"#2f5fd0\");\n    console.log(\"text() =\", $(\"#t\").text());\n  });\n  $(\"#b2\").click(function () {\n    $(\"#menu li\").first().addClass(\"hot\");\n    $(\"#menu li:last\").css(\"color\", \"tomato\");\n    console.log(\"ធាតុបន្ទាប់ =\", $(\"#menu li\").first().next().text());\n  });\n  $(\"#b3\").click(function () {\n    console.log(\"ចំនួន li =\", $(\"#menu\").children().length);\n  });\n});\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":9,"sec":"៩.២","i":53},{"kind":"content","title":"៩.៣ លំហាត់អនុវត្ត៖ jQuery Selectors និង DOM Traversal","sub":"លំហាត់ · Exercise","paras":[{"t":"jQuery Selectors និង DOM Traversal","k":"h"},{"t":"ជំហានអនុវត្ត៖ ភ្ជាប់ jQuery CDN ហើយសរសេរកូដក្នុង $(function(){})","k":"bu"},{"t":"លំហាត់៖ បន្ថែម li ទី ៤ ប្រើ .append() និងប្រើ .parent().css() ប្តូរពណ៌ផ្ទៃ","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ប៊ូតុង ១ ចំណងជើងក្លាយជា \"jQuery ដំណើរការ!\" ពណ៌ខៀវ; ប៊ូតុង ២ ធាតុដំបូងមានផ្ទៃលឿង ធាតុចុងក្រោយក្រហម (Console: ធាតុបន្ទាប់ = មេរៀន); ប៊ូតុង ៣ Console: ចំនួន li = 3","k":"bu"}],"lesson":9,"sec":"៩.៣","i":54},{"i":55,"kind":"thanks","lesson":9},{"i":56,"kind":"cover","lesson":10,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ១០","jQuery Events និង Effects / Animations","(jQuery Events & Effects)","click, hover, change, on និង hide, show, toggle, fadeIn, slideToggle, animate","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":57,"kind":"toc","title":"មាតិការ","lesson":10,"toc":[{"t":"១០.១ ទ្រឹស្តី៖ jQuery Events និង Effects / Animations","go":58},{"t":"១០.២ អនុវត្ត Code៖ Events និង Effects ដោយ jQuery (មានលទ្ធផល)","go":59},{"t":"១០.៣ លំហាត់អនុវត្ត៖ Events និង Effects ដោយ jQuery","go":60}]},{"kind":"content","title":"១០.១ ទ្រឹស្តី៖ jQuery Events និង Effects / Animations","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. jQuery Events","k":"h"},{"t":"click(), dblclick()៖ ចុចធាតុ","k":"bu"},{"t":"hover(in, out)៖ ដាក់/ដកកណ្តុរ","k":"bu"},{"t":"change()៖ ពេលតម្លៃ input/select ផ្លាស់ប្តូរ","k":"bu"},{"t":"on(\"event\", fn)៖ ភ្ជាប់ Event ទូទៅ (រួមទាំងធាតុថ្មី)","k":"bu"},{"t":"២. Effects / Animations","k":"h"},{"t":"hide(), show(), toggle()៖ លាក់/បង្ហាញ","k":"bu"},{"t":"fadeIn(), fadeOut(), fadeToggle()៖ ពិចរលុង","k":"bu"},{"t":"slideUp(), slideDown(), slideToggle()៖ រអិលបើក/បិទ","k":"bu"},{"t":"animate({ css }, ms)៖ ចលនាផ្ទាល់ខ្លួន","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"$(\"#btn\").on(\"click\", function () {\n  $(\"#panel\").slideToggle(400);\n});","k":"code"},{"t":"$(\"#box\").hover(\n  function () { $(this).animate({ width: \"200px\" }, 300); },\n  function () { $(this).animate({ width: \"100px\" }, 300); }\n);","k":"code"}],"lesson":10,"sec":"១០.១","i":58},{"kind":"content","title":"១០.២ អនុវត្ត Code៖ Events និង Effects ដោយ jQuery","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"Events និង Effects ដោយ jQuery","k":"h"},{"t":"សាកល្បង slideToggle, fadeToggle, animate, hover និង change។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>jQuery Effects<\/title>\n<style>\n#panel{background:#e4ecff;padding:12px;margin:8px 0}\n#box{width:100px;height:50px;background:#2f5fd0;color:#fff;display:grid;place-items:center}\n<\/style>\n<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"><\/script>\n<\/head>\n<body>\n<button id=\"b1\">slideToggle<\/button>\n<button id=\"b2\">fadeToggle<\/button>\n<button id=\"b3\">animate<\/button>\n<div id=\"panel\">ផ្ទាំងសាកល្បងចលនា jQuery<\/div>\n<div id=\"box\">Hover me<\/div>\n<select id=\"sel\"><option>HTML<\/option><option>CSS<\/option><option>jQuery<\/option><\/select>\n<script>\n$(function () {\n  $(\"#b1\").on(\"click\", function () { $(\"#panel\").slideToggle(400); console.log(\"slideToggle\"); });\n  $(\"#b2\").on(\"click\", function () { $(\"#panel\").fadeToggle(400); console.log(\"fadeToggle\"); });\n  $(\"#b3\").on(\"click\", function () { $(\"#box\").animate({ width: \"260px\" }, 600).animate({ width: \"100px\" }, 600); console.log(\"animate\"); });\n  $(\"#box\").hover(function () { $(this).css(\"background\", \"#c2410c\"); }, function () { $(this).css(\"background\", \"#2f5fd0\"); });\n  $(\"#sel\").on(\"change\", function () { console.log(\"ជ្រើស:\", $(this).val()); });\n});\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":10,"sec":"១០.២","i":59},{"kind":"content","title":"១០.៣ លំហាត់អនុវត្ត៖ Events និង Effects ដោយ jQuery","sub":"លំហាត់ · Exercise","paras":[{"t":"Events និង Effects ដោយ jQuery","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរប៊ូតុង ផ្ទាំង និងកូដ jQuery តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ បន្ថែមប៊ូតុង hide/show, ប្រើ fadeIn(1000) លើផ្ទាំងនៅពេលបើកទំព័រ និងបង្កើត animate ប្តូរ opacity","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ចុចប៊ូតុង ១ ផ្ទាំងរអិលបិទ/បើក; ប៊ូតុង ២ ផ្ទាំងរលាយ/លេច; ប៊ូតុង ៣ ប្រអប់ពង្រីកទៅ 260px ហើយត្រឡប់; hover ប្រអប់ក្លាយជាពណ៌ទឹកក្រូច; ជ្រើស select បង្ហាញក្នុង Console","k":"bu"}],"lesson":10,"sec":"១០.៣","i":60},{"i":61,"kind":"thanks","lesson":10},{"i":62,"kind":"cover","lesson":11,"notes":"","block":["សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ","វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន","ការរចនាគេហទំព័រ II","(Web Design II)","មេរៀនទី ១១","jQuery AJAX, JSON និងការគ្រប់គ្រងទិន្នន័យ · គម្រោងបញ្ចប់វគ្គ","(jQuery AJAX, JSON & Final Project)","$.get(), $.ajax(), $.getJSON(), បង្ហាញទិន្នន័យ JSON និងការពារគម្រោង","លោកគ្រូ ហ៊ុយ ចំរើន","Tel ០១២ ៣៣០ ២៩៦"]},{"i":63,"kind":"toc","title":"មាតិការ","lesson":11,"toc":[{"t":"១១.១ ទ្រឹស្តី៖ jQuery AJAX, JSON និងការគ្រប់គ្រងទិន្នន័យ · គម្រោងបញ្ចប់វគ្គ","go":64},{"t":"១១.២ អនុវត្ត Code៖ ទាញទិន្នន័យ JSON ដោយ AJAX (មានលទ្ធផល)","go":65},{"t":"១១.៣ លំហាត់អនុវត្ត៖ ទាញទិន្នន័យ JSON ដោយ AJAX","go":66}]},{"kind":"content","title":"១១.១ ទ្រឹស្តី៖ jQuery AJAX, JSON និងការគ្រប់គ្រងទិន្នន័យ · គម្រោងបញ្ចប់វគ្គ","sub":"ទ្រឹស្តី · Theory","paras":[{"t":"១. AJAX និង JSON","k":"h"},{"t":"AJAX ទាញទិន្នន័យពី Server ដោយមិនផ្ទុកទំព័រឡើងវិញ។ JSON ជាទម្រង់ទិន្នន័យ {\"key\": \"value\"} ដែលប្រើទូទៅបំផុត។","k":"p"},{"t":"$.get(url, callback)៖ សំណើ GET សាមញ្ញ","k":"bu"},{"t":"$.getJSON(url, callback)៖ ទាញ JSON ហើយបម្លែងជា Object ស្វ័យប្រវត្តិ","k":"bu"},{"t":"$.ajax({ url, method, success, error })៖ ទម្រង់ពេញលេញ","k":"bu"},{"t":".done() / .fail() / .always()៖ គ្រប់គ្រងលទ្ធផល ឬកំហុស","k":"bu"},{"t":"២. គម្រោងបញ្ចប់វគ្គ (Final Project)","k":"h"},{"t":"រៀបចំគម្រោង HTML/CSS/Bootstrap/JavaScript/jQuery យ៉ាងតិច ៣ ទំព័រ","k":"bu"},{"t":"ឆ្លង W3C Validator, Responsive គ្រប់ទំហំ ហើយត្រៀមការពារ និងបង្ហាញ","k":"bu"},{"t":"ឧទាហរណ៍កូដ (Example)","k":"h"},{"t":"$.getJSON(url, function (data) {\n  data.forEach(u => console.log(u.name));\n});","k":"code"},{"t":"$.ajax({ url: url, method: \"GET\" })\n  .done(d => console.log(d.length))\n  .fail(() => console.log(\"មានបញ្ហា\"));","k":"code"}],"lesson":11,"sec":"១១.១","i":64},{"kind":"content","title":"១១.២ អនុវត្ត Code៖ ទាញទិន្នន័យ JSON ដោយ AJAX","sub":"អនុវត្ត · Practice (Code) + លទ្ធផល (Output)","paras":[{"t":"ទាញទិន្នន័យ JSON ដោយ AJAX","k":"h"},{"t":"ទាញបញ្ជីអ្នកប្រើពី API សាធារណៈ (ត្រូវការអ៊ីនធឺណិត) ហើយបង្ហាញជាតារាង។ ប្រសិនបើគ្មានបណ្តាញ នឹងឃើញសារកំហុស។","k":"p"},{"t":"<!DOCTYPE html>\n<html lang=\"km\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>jQuery AJAX<\/title>\n<link href=\"https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\" rel=\"stylesheet\">\n<script src=\"https://code.jquery.com/jquery-3.7.1.min.js\"><\/script>\n<\/head>\n<body class=\"p-3\">\n<button id=\"load\" class=\"btn btn-primary mb-3\">ទាញទិន្នន័យ<\/button>\n<div id=\"status\" class=\"mb-2 text-muted\"><\/div>\n<table class=\"table table-sm table-striped\"><thead><tr><th>#<\/th><th>ឈ្មោះ<\/th><th>ទីក្រុង<\/th><\/tr><\/thead><tbody id=\"rows\"><\/tbody><\/table>\n<script>\n$(\"#load\").click(function () {\n  $(\"#status\").text(\"កំពុងទាញ…\");\n  $.ajax({ url: \"https://jsonplaceholder.typicode.com/users?_limit=5\", method: \"GET\", dataType: \"json\" })\n    .done(function (users) {\n      var h = \"\";\n      $.each(users, function (i, u) { h += \"<tr><td>\" + u.id + \"<\/td><td>\" + u.name + \"<\/td><td>\" + u.address.city + \"<\/td><\/tr>\"; });\n      $(\"#rows\").html(h);\n      $(\"#status\").text(\"ទទួលបាន \" + users.length + \" កំណត់ត្រា ✔\");\n      console.log(\"ទទួលបាន\", users.length, \"អ្នកប្រើ; ទីមួយ:\", users[0].name);\n    })\n    .fail(function (xhr, st) { $(\"#status\").text(\"មិនអាចភ្ជាប់បាន (\" + st + \")\"); console.log(\"[fail]\", st); });\n});\n<\/script>\n<\/body>\n<\/html>","k":"run"}],"lesson":11,"sec":"១១.២","i":65},{"kind":"content","title":"១១.៣ លំហាត់អនុវត្ត៖ ទាញទិន្នន័យ JSON ដោយ AJAX","sub":"លំហាត់ · Exercise","paras":[{"t":"ទាញទិន្នន័យ JSON ដោយ AJAX","k":"h"},{"t":"ជំហានអនុវត្ត៖ សរសេរប៊ូតុង តារាង និង $.ajax() តាមកូដគំរូ","k":"bu"},{"t":"លំហាត់៖ ប្តូរទៅ $.getJSON(), បន្ថែមជួរ អ៊ីមែល និងរៀបចំគម្រោងបញ្ចប់វគ្គ (Wireframe, ទំព័រយ៉ាងតិច ៣)","k":"bu"},{"t":"ពិនិត្យលទ្ធផល៖ ចុច \"ទាញទិន្នន័យ\" តារាងបង្ហាញ ៥ ជួរ (Leanne Graham …) សារ \"ទទួលបាន 5 កំណត់ត្រា ✔\" និង Console បង្ហាញចំនួន","k":"bu"}],"lesson":11,"sec":"១១.៣","i":66},{"i":67,"kind":"thanks","lesson":11}],"lessons":[{"n":1,"title":"HTML5 Semantic និង CSS3 កម្រិតខ្ពស់","en":"(HTML5 Semantic & Advanced CSS3)","desc":"Semantic Tags, CSS Variables, Transition, Transform និង Animation","start":2,"end":7,"secs":[{"key":"១.១","name":"ទ្រឹស្តី៖ HTML5 Semantic និង CSS3 កម្រិតខ្ពស់","first":4,"count":1},{"key":"១.២","name":"អនុវត្ត Code៖ Semantic Layout និង CSS Animation (មានលទ្ធផល)","first":5,"count":1},{"key":"១.៣","name":"លំហាត់អនុវត្ត៖ Semantic Layout និង CSS Animation","first":6,"count":1}],"part":"ផ្នែក HTML5 & CSS3"},{"n":2,"title":"ប្លង់ទំនើបដោយ CSS Grid និង Responsive","en":"(Modern Layout with CSS Grid & Responsive)","desc":"grid-template-columns, gap, auto-fit, Grid Areas និង Media Queries","start":8,"end":13,"secs":[{"key":"២.១","name":"ទ្រឹស្តី៖ ប្លង់ទំនើបដោយ CSS Grid និង Responsive","first":10,"count":1},{"key":"២.២","name":"អនុវត្ត Code៖ Grid Layout ដែល Responsive (មានលទ្ធផល)","first":11,"count":1},{"key":"២.៣","name":"លំហាត់អនុវត្ត៖ Grid Layout ដែល Responsive","first":12,"count":1}],"part":"ផ្នែក HTML5 & CSS3"},{"n":3,"title":"Bootstrap 5 Grid ស្មុគស្មាញ និង Customization","en":"(Advanced Bootstrap 5 Grid & Customization)","desc":"Multi-column, Nested Grid, Utilities និង CSS Variables","start":14,"end":19,"secs":[{"key":"៣.១","name":"ទ្រឹស្តី៖ Bootstrap 5 Grid ស្មុគស្មាញ និង Customization","first":16,"count":1},{"key":"៣.២","name":"អនុវត្ត Code៖ Multi-column, Nested Grid និង Utilities (មានលទ្ធផល)","first":17,"count":1},{"key":"៣.៣","name":"លំហាត់អនុវត្ត៖ Multi-column, Nested Grid និង Utilities","first":18,"count":1}],"part":"ផ្នែក Bootstrap 5"},{"n":4,"title":"Bootstrap 5 Interactive Components","en":"(Bootstrap 5 Interactive Components)","desc":"Modal, Carousel, Accordion, Dropdown, Offcanvas និង Floating Labels","start":20,"end":25,"secs":[{"key":"៤.១","name":"ទ្រឹស្តី៖ Bootstrap 5 Interactive Components","first":22,"count":1},{"key":"៤.២","name":"អនុវត្ត Code៖ Modal, Carousel, Accordion និង Offcanvas (មានលទ្ធផល)","first":23,"count":1},{"key":"៤.៣","name":"លំហាត់អនុវត្ត៖ Modal, Carousel, Accordion និង Offcanvas","first":24,"count":1}],"part":"ផ្នែក Bootstrap 5"},{"n":5,"title":"មូលដ្ឋានគ្រឹះ JavaScript និងប្រភេទទិន្នន័យ","en":"(JavaScript Fundamentals & Data Types)","desc":"ការភ្ជាប់ JS, let, const, Data Types និង Operators","start":26,"end":31,"secs":[{"key":"៥.១","name":"ទ្រឹស្តី៖ មូលដ្ឋានគ្រឹះ JavaScript និងប្រភេទទិន្នន័យ","first":28,"count":1},{"key":"៥.២","name":"អនុវត្ត Code៖ Variables, Data Types និង Operators (មានលទ្ធផល)","first":29,"count":1},{"key":"៥.៣","name":"លំហាត់អនុវត្ត៖ Variables, Data Types និង Operators","first":30,"count":1}],"part":"ផ្នែក JavaScript (ES6+)"},{"n":6,"title":"លក្ខខណ្ឌ, Loops និង Functions","en":"(Conditions, Loops & Functions)","desc":"if...else, switch, for, while, Function, Arrow, Array និង Object","start":32,"end":37,"secs":[{"key":"៦.១","name":"ទ្រឹស្តី៖ លក្ខខណ្ឌ, Loops និង Functions","first":34,"count":1},{"key":"៦.២","name":"អនុវត្ត Code៖ Conditions, Loops, Functions, Array និង Object (មានលទ្ធផល)","first":35,"count":1},{"key":"៦.៣","name":"លំហាត់អនុវត្ត៖ Conditions, Loops, Functions, Array និង Object","first":36,"count":1}],"part":"ផ្នែក JavaScript (ES6+)"},{"n":7,"title":"ការគ្រប់គ្រង DOM","en":"(DOM Manipulation)","desc":"querySelector, innerHTML, style និង classList (add/remove/toggle)","start":38,"end":43,"secs":[{"key":"៧.១","name":"ទ្រឹស្តី៖ ការគ្រប់គ្រង DOM","first":40,"count":1},{"key":"៧.២","name":"អនុវត្ត Code៖ ជ្រើស និងកែធាតុដោយ DOM (មានលទ្ធផល)","first":41,"count":1},{"key":"៧.៣","name":"លំហាត់អនុវត្ត៖ ជ្រើស និងកែធាតុដោយ DOM","first":42,"count":1}],"part":"ផ្នែក JavaScript (ES6+)"},{"n":8,"title":"Event Handling និង Form Validation","en":"(Event Handling & Form Validation)","desc":"click, input, submit, keyup និងការផ្ទៀងផ្ទាត់ទិន្នន័យ Form","start":44,"end":49,"secs":[{"key":"៨.១","name":"ទ្រឹស្តី៖ Event Handling និង Form Validation","first":46,"count":1},{"key":"៨.២","name":"អនុវត្ត Code៖ Form Validation ដោយ JavaScript (មានលទ្ធផល)","first":47,"count":1},{"key":"៨.៣","name":"លំហាត់អនុវត្ត៖ Form Validation ដោយ JavaScript","first":48,"count":1}],"part":"ផ្នែក JavaScript (ES6+)"},{"n":9,"title":"សេចក្តីផ្តើម jQuery និង Selectors","en":"(Introduction to jQuery & Selectors)","desc":"ភ្ជាប់ jQuery CDN, Syntax $(selector).action() និង DOM Traversal","start":50,"end":55,"secs":[{"key":"៩.១","name":"ទ្រឹស្តី៖ សេចក្តីផ្តើម jQuery និង Selectors","first":52,"count":1},{"key":"៩.២","name":"អនុវត្ត Code៖ jQuery Selectors និង DOM Traversal (មានលទ្ធផល)","first":53,"count":1},{"key":"៩.៣","name":"លំហាត់អនុវត្ត៖ jQuery Selectors និង DOM Traversal","first":54,"count":1}],"part":"ផ្នែក jQuery"},{"n":10,"title":"jQuery Events និង Effects / Animations","en":"(jQuery Events & Effects)","desc":"click, hover, change, on និង hide, show, toggle, fadeIn, slideToggle, animate","start":56,"end":61,"secs":[{"key":"១០.១","name":"ទ្រឹស្តី៖ jQuery Events និង Effects / Animations","first":58,"count":1},{"key":"១០.២","name":"អនុវត្ត Code៖ Events និង Effects ដោយ jQuery (មានលទ្ធផល)","first":59,"count":1},{"key":"១០.៣","name":"លំហាត់អនុវត្ត៖ Events និង Effects ដោយ jQuery","first":60,"count":1}],"part":"ផ្នែក jQuery"},{"n":11,"title":"jQuery AJAX, JSON និងការគ្រប់គ្រងទិន្នន័យ · គម្រោងបញ្ចប់វគ្គ","en":"(jQuery AJAX, JSON & Final Project)","desc":"$.get(), $.ajax(), $.getJSON(), បង្ហាញទិន្នន័យ JSON និងការពារគម្រោង","start":62,"end":67,"secs":[{"key":"១១.១","name":"ទ្រឹស្តី៖ jQuery AJAX, JSON និងការគ្រប់គ្រងទិន្នន័យ · គម្រោងបញ្ចប់វគ្គ","first":64,"count":1},{"key":"១១.២","name":"អនុវត្ត Code៖ ទាញទិន្នន័យ JSON ដោយ AJAX (មានលទ្ធផល)","first":65,"count":1},{"key":"១១.៣","name":"លំហាត់អនុវត្ត៖ ទាញទិន្នន័យ JSON ដោយ AJAX","first":66,"count":1}],"part":"ផ្នែក jQuery"}]};
+const IMG={};
+const S=DATA.slides, L=DATA.lessons, N=S.length;
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KH='០១២៣៤៥៦៧៨៩';
+const kh=n=>String(n).replace(/\d/g,d=>KH[d]);
+const ARROW='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+const SMALLCHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>';
+const STAR='<svg viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.8 2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.6 6.4 19.8l1.3-6.2L3 9.3l6.3-.7z"/></svg>';
+const HOME='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 11 9-8 9 8M5 10v10h14V10"/></svg>';
+let cur=0; // 0 = home, 1..N slide index
+let results=null;
+const LOCK_LESSONS=true; // ប្តូរជា false ដើម្បីបើកមេរៀនវិញ
+const lessonOf=i=>i>=2?L.find(l=>i>=l.start&&i<=l.end):null;
+
+/* ---------- Sidebar ---------- */
+function buildSide(){
+  let h='<button class="nav-home" data-go="home">'+HOME+'<span>ទំព័រដើម · Dashboard</span></button><div class="nav-label">មេរៀនទាំង ១១</div>';
+  L.forEach((l,k)=>{
+    if(!k||L[k-1].part!==l.part) h+='<div class="nav-label">'+esc(l.part)+'</div>';
+    h+='<div class="lesson" data-l="'+l.n+'"><button class="lesson-btn" data-lt="'+l.n+'"><span class="lnum">'+kh(l.n)+'</span><span class="ltxt">មេរៀនទី '+kh(l.n)+' · '+esc(l.title)+'</span>'+CHEV+'</button><div class="secs">';
+    h+='<button class="sec-btn" data-go="'+l.start+'"><span class="k">★</span><span>ស្លាយចំណងជើង</span></button>';
+    l.secs.forEach(s=>{h+='<button class="sec-btn" data-go="'+s.first+'" data-first="'+s.first+'" data-sec="'+s.key+'"><span class="k">'+esc(s.key)+'</span><span>'+esc(s.name.split(' • ')[0].replace(/\s*\(.*$/,''))+'</span></button>';});
+    h+='</div></div>';
+  });
+  h+=taskNav();$('side').innerHTML=h;
+  if(LOCK_LESSONS){document.querySelectorAll('#side .lesson button').forEach(b=>b.disabled=true);
+    document.querySelectorAll('#side .lesson .ltxt').forEach(e=>e.textContent='🔒 '+e.textContent);
+    $('q').disabled=true;$('q').placeholder='🔒 មេរៀនត្រូវបានចាក់សោ';}
+}
+function syncSide(){
+  const l=cur?lessonOf(cur):null, s=cur?S[cur-1]:null;
+  document.querySelectorAll('.lesson').forEach(e=>{
+    const on=l&&+e.dataset.l===l.n;
+    e.classList.toggle('active',!!on);
+    if(on) e.classList.add('open');
+  });
+  document.querySelectorAll('.sec-btn').forEach(b=>{
+    let on=false;
+    if(s&&l&&b.closest('.lesson').dataset.l==l.n){
+      if(b.dataset.sec) on=s.sec===b.dataset.sec; else on=(+b.dataset.go===cur);
+    }
+    b.classList.toggle('active',on);
+  });
+  const a=document.querySelector('.sec-btn.active'); if(a) a.scrollIntoView({block:'nearest'});
+}
+$('side').addEventListener('click',e=>{
+  const lt=e.target.closest('[data-lt]');
+  if(lt){lt.parentElement.classList.toggle('open');return;}
+  const g=e.target.closest('[data-go]'); if(g) go(g.dataset.go);
+});
+
+/* ---------- Rendering ---------- */
+/* ---------- Live code output (Run) ---------- */
+let RID=0;
+function hook(id){return '<script>(function(){var s=function(t){parent.postMessage({wd:'+id+',t:t},"*")};["log","warn","error","info"].forEach(function(k){var o=console[k];console[k]=function(){var a=Array.prototype.map.call(arguments,function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ");s((k==="log"?"":"["+k+"] ")+a);o.apply(console,arguments)}});window.addEventListener("error",function(e){s("[error] "+e.message)})})()<\/script>';}
+const USERS=[{"id": 1, "name": "ដារា", "address": {"city": "ភ្នំពេញ"}}, {"id": 2, "name": "ស្រីនាង", "address": {"city": "កំពត"}}, {"id": 3, "name": "វិបុល", "address": {"city": "សៀមរាប"}}, {"id": 4, "name": "សុខា", "address": {"city": "បាត់ដំបង"}}, {"id": 5, "name": "ចិន្តា", "address": {"city": "ត្បូងឃ្មុំ"}}];
+const REMOTE='"https://jsonplaceholder.typicode.com/users?_limit=5"';
+function splitFiles(code){
+  const css=[],js=[];
+  let html=code.replace(/<style>([\s\S]*?)<\/style>/g,(m,c)=>{css.push(c.trim().replace(/}(?!\n)/g,'}\n').trim());return '<link rel="stylesheet" href="style.css">';});
+  html=html.replace(/<script>([\s\S]*?)<\/script>/g,(m,c)=>{js.push(c.trim());return '<script src="script.js"><\/script>';});
+  const files=[['index.html','HTML',html]];
+  if(css.length) files.push(['style.css','CSS',css.join('\n')]);
+  if(js.length){
+    let j=js.join('\n'); const ajax=j.includes('$.ajax');
+    if(ajax){ j=j.replace(REMOTE,'"data.json"'); files.push(['data.json','JSON',JSON.stringify(USERS,null,2)]); }
+    files.push(['script.js',ajax?'jQuery + AJAX':code.includes('jquery')?'jQuery':'JavaScript',j]);
+  }
+  return files;
+}
+function howTo(code){
+  const t=[];
+  if(code.includes('<style>')) t.push('<link rel="stylesheet" href="style.css"> ដាក់ក្នុង <head>');
+  if(code.includes('bootstrap.min.css')) t.push('Bootstrap CSS ហៅតាម <link> ក្នុង <head>');
+  if(code.includes('jquery-')) t.push('jQuery CDN ត្រូវហៅមុន script.js');
+  if(code.includes('bootstrap.bundle')) t.push('Bootstrap JS ហៅមុន </body>');
+  if(code.includes('<script>')) t.push('<script src="script.js"><\/script> ដាក់មុន </body>');
+  if(code.includes('$.ajax')) t.push('$.ajax({ url: "data.json", dataType: "json" }) ហៅ JSON (ពេលរក្សាទុកជាឯកសារ ត្រូវបើកតាម Live Server)');
+  return t.length?'<p><b>របៀបហៅប្រើ៖</b></p><ul>'+t.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'';
+}
+function runBox(code){
+  const id=++RID, src=code.replace('<head>','<head><meta name="viewport" content="width=device-width,initial-scale=1">'+hook(id)).replace(REMOTE,()=>'"data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(USERS))+'"');
+  return splitFiles(code).map(f=>'<p><b>📄 '+f[0]+'</b> · '+f[1]+'</p><pre class="code"><code>'+esc(f[2])+'</code></pre>').join('')+howTo(code)+
+   '<div class="runbox"><div class="runh"><span>▶ លទ្ធផល (Output)</span><button type="button" class="runbtn" data-rid="'+id+'">▶ Run ម្តងទៀត</button></div>'+
+   '<iframe id="fr'+id+'" title="លទ្ធផល" sandbox="allow-scripts allow-forms allow-modals" srcdoc="'+esc(src)+'"></iframe>'+
+   '<div id="cw'+id+'" hidden><div class="conh">CONSOLE · លទ្ធផល console.log</div><pre class="con" id="con'+id+'"></pre></div></div>';
+}
+window.addEventListener('message',e=>{const d=e.data;if(!d||d.wd===undefined)return;const c=document.getElementById('con'+d.wd);if(!c)return;document.getElementById('cw'+d.wd).hidden=false;c.textContent+=d.t+'\n';c.scrollTop=c.scrollHeight;});
+document.addEventListener('click',e=>{const b=e.target.closest('.runbtn');if(!b)return;const id=b.dataset.rid,f=document.getElementById('fr'+id);document.getElementById('con'+id).textContent='';document.getElementById('cw'+id).hidden=true;const s=f.srcdoc;f.srcdoc='';setTimeout(()=>{f.srcdoc=s},30);});
+
+function termify(t){
+  const i=t.indexOf('៖');
+  if(i>0&&i<70) return '<span class="term">'+esc(t.slice(0,i))+'</span>៖'+esc(t.slice(i+1));
+  return esc(t);
+}
+function renderParas(ps){
+  let h='',open=false;
+  ps.forEach(p=>{
+    if(p.k==='bu'){ if(!open){h+='<ul>';open=true;} h+='<li>'+termify(p.t)+'</li>'; }
+    else{ if(open){h+='</ul>';open=false;} h+= p.k==='run' ? runBox(p.t) : p.k==='code' ? '<pre class="code"><code>'+esc(p.t)+'</code></pre>' : p.k==='h' ? '<h3>'+esc(p.t)+'</h3>' : '<p>'+termify(p.t)+'</p>'; }
+  });
+  return h+(open?'</ul>':'');
+}
+function crumbs(i){
+  const l=lessonOf(i), s=S[i-1];
+  let h='<nav class="crumbs" aria-label="breadcrumb"><button data-go="home">ទំព័រដើម</button>';
+  if(l){h+=SMALLCHEV+'<button data-go="'+l.start+'">មេរៀនទី '+kh(l.n)+'</button>';
+    if(s.sec){const sec=l.secs.find(x=>x.key===s.sec);h+=SMALLCHEV+'<span>'+esc(s.sec)+' '+esc(sec.name.split(' • ')[0])+'</span>';}}
+  return h+'</nav>';
+}
+function renderSlide(i){
+  const s=S[i-1], l=lessonOf(i); let h=crumbs(i);
+  if(s.kind==='cover'){
+    const b=s.block||[];
+    h+='<div class="card cover'+(s.img?' has-img':'')+'"><div><div class="uni">'+esc(b[0]||'')+'<br>'+esc(b[1]||'')+'</div><h1>'+esc(b[5]||'')+'</h1><p class="en">'+esc(b[6]||'')+'</p><span class="badge">'+esc(b[4]||'')+'</span><p style="margin:14px 0 0">'+esc(b[7]||'')+'</p><div class="who">'+esc(b[8]||'')+' · '+esc(b[9]||'')+'</div>';
+    h+='<div style="margin-top:18px"><button class="lcard" style="flex-direction:row;align-items:center;gap:12px;padding:10px 14px;display:inline-flex" data-go="'+(i+1)+'"><span>ចាប់ផ្តើមមេរៀន</span><span class="go">'+ARROW+'</span></button></div></div>';
+    if(s.img) h+='<div class="figure"><img src="'+IMG[s.img]+'" alt="រូបភាពមេរៀន"></div>';
+    h+='</div>';
+  } else if(s.kind==='toc'){
+    h+='<div class="card"><h1 class="stitle">'+esc(s.title)+' · មេរៀនទី '+kh(l.n)+'</h1><p class="ssub">ចុចព្រួញដើម្បីទៅកាន់ស្លាយដែលពាក់ព័ន្ធ</p><div class="cols'+(s.img?' has-img':'')+'"><ul class="toc">';
+    (s.toc||[]).forEach(t=>{h+='<li><button '+(t.go?'data-go="'+t.go+'"':'disabled')+'><span class="tt">'+esc(t.t)+'</span><span class="go">'+ARROW+'</span></button></li>';});
+    h+='</ul>'+(s.img?'<div class="figure"><img src="'+IMG[s.img]+'" alt=""></div>':'')+'</div></div>';
+  } else if(s.kind==='thanks'){
+    h+='<div class="card thanks"><h1 class="stitle">បញ្ចប់មេរៀនទី '+kh(l.n)+'</h1>'+(s.img?'<img src="'+IMG[s.img]+'" alt="អរគុណ">':'')+'<p style="margin-top:16px"><button class="lcard" style="display:inline-flex;flex-direction:row;align-items:center;gap:12px;padding:10px 14px" data-go="'+(i<N?i+1:'home')+'"><span>'+(i<N?'មេរៀនបន្ទាប់':'ត្រឡប់ទៅទំព័រដើម')+'</span><span class="go">'+ARROW+'</span></button></p></div>';
+  } else {
+    h+='<article class="card"><h1 class="stitle">'+esc(s.title)+'</h1>'+(s.sub?'<p class="ssub">'+esc(s.sub)+'</p>':'<div style="height:14px"></div>');
+    h+='<div class="cols'+(s.img?' has-img':'')+'"><div class="txt">'+renderParas(s.paras||[]);
+    if(s.cards){h+='<div class="cards">';s.cards.forEach(c=>{h+='<div class="ncard"><div class="n">'+esc(c.number||'')+'</div><h4>'+esc(c.heading||'')+'</h4><p>'+esc(c.detail||'')+'</p></div>';});h+='</div>';}
+    if(s.take) h+='<div class="take">'+STAR+'<div>'+esc(s.take)+'</div></div>';
+    h+='</div>';
+    if(s.img) h+='<div class="figure"><img src="'+IMG[s.img]+'" alt="ដ្យាក្រាមប្រកបស្លាយ"></div>';
+    h+='</div>';
+    if(s.notes) h+='<details class="notes"><summary>កំណត់ចំណាំសម្រាប់គ្រូ</summary><p>'+esc(s.notes).replace(/\n/g,'<br>')+'</p></details>';
+    h+='</article>';
+  }
+  return h;
+}
+function renderHomeBase(){
+  const secs=L.reduce((a,l)=>a+l.secs.length,0);
+  let h='<section class="hero"><h1>ការរចនាគេហទំព័រ II</h1><p>Web Design II · សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ · វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន</p><div class="stats"><div class="stat"><b>'+kh(L.length)+'</b><span>មេរៀន</span></div><div class="stat"><b>'+kh(secs)+'</b><span>ជំពូកតូច</span></div><div class="stat"><b>'+kh(N)+'</b><span>ស្លាយ</span></div></div></section>';
+  h+='<h2 class="sectionh">ជ្រើសរើសមេរៀន</h2><div class="grid">';
+  L.forEach((l,k)=>{if(!k||L[k-1].part!==l.part) h+=(k?'</div>':'</div><h2 class="sectionh">'+esc(l.part)+'</h2><div class="grid">')+(k?'<h2 class="sectionh">'+esc(l.part)+'</h2><div class="grid">':'');h+='<button class="lcard" data-go="'+l.start+'"><div class="top"><span class="badge">មេរៀនទី '+kh(l.n)+'</span><span class="go">'+ARROW+'</span></div><h3>'+esc(l.title)+'</h3><p>'+esc(l.desc)+'</p><div class="meta">'+kh(l.secs.length)+' ជំពូកតូច · '+kh(l.end-l.start+1)+' ស្លាយ</div></button>';});
+  h+='</div>';
+  if(LOCK_LESSONS) h=h.replace(/<button class="lcard" data-go="\d+">/g,'<button class="lcard" disabled>').replace(/<span class="badge">/g,'<span class="badge">🔒 ');
+  return h;
+}
+function renderResults(q){
+  const t=q.toLowerCase(); const hits=[];
+  S.forEach(s=>{
+    const hay=[s.title,s.sub,s.take,(s.paras||[]).map(p=>p.t).join(' '),(s.cards||[]).map(c=>c.heading+' '+c.detail).join(' '),(s.block||[]).join(' '),(s.toc||[]).map(x=>x.t).join(' ')].join(' ').toLowerCase();
+    if(hay.includes(t)) hits.push(s);
+  });
+  let h='<div class="card"><h1 class="stitle">លទ្ធផលស្វែងរក “'+esc(q)+'”</h1><p class="ssub">រកឃើញ '+hits.length+' ស្លាយ'+(hits.length>40?' (បង្ហាញ ៤០ដំបូង)':'')+'</p><div class="res">';
+  hits.slice(0,40).forEach(s=>{const l=lessonOf(s.i);const ttl=s.title||(s.block&&s.block[5])||'ស្លាយ '+s.i;
+    h+='<button data-go="'+s.i+'"><span class="pill">'+kh(s.i)+'</span><span><b>'+esc(ttl)+'</b><small>'+(l?'មេរៀនទី '+kh(l.n):'')+'</small></span></button>';});
+  return h+'</div></div>';
+}
+function renderBase(){
+  const m=$('main');
+  if(results!==null){ m.innerHTML=renderResults(results); }
+  else m.innerHTML = cur===0 ? renderHome() : renderSlide(cur);
+  m.scrollTop=0;
+  const l=cur?lessonOf(cur):null;
+  $('pg').textContent = cur? kh(cur)+' / '+kh(N) : 'ទំព័រដើម';
+  $('bar').style.width = (cur? cur/N*100 : 0)+'%';
+  $('prev').disabled = cur<=0; $('next').disabled = LOCK_LESSONS||cur>=N;
+  $('fl').textContent = (l? 'មេរៀនទី '+kh(l.n)+' · '+l.title+' · ' : '')+'សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ · លោកគ្រូ ហ៊ុយ ចំរើន';
+  document.title = (cur&&S[cur-1].title? S[cur-1].title+' – ' : '')+'Web Design II Dashboard';
+  syncSide();
+  $('app').classList.remove('menu');
+}
+function goBase(t){
+  results=null; $('q').value='';
+  const n = LOCK_LESSONS||t==='home'?0:Math.max(0,Math.min(N,+t||0));
+  cur=n;
+  const h = n? '#s'+n : '#home';
+  if(location.hash!==h) location.hash=h; else render();
+}
+window.addEventListener('hashchange',()=>{parseHash();render();});
+$('main').addEventListener('click',e=>{const g=e.target.closest('[data-go]'); if(g&&!g.disabled) go(g.dataset.go);});
+$('prev').onclick=()=>stepGo(-1);
+$('next').onclick=()=>stepGo(1);
+$('brand').onclick=()=>go('home');
+$('menuBtn').onclick=()=>$('app').classList.toggle('menu');
+$('scrim').onclick=()=>$('app').classList.remove('menu');
+$('q').addEventListener('input',e=>{const v=e.target.value.trim(); results=v?v:null; render();});
+document.addEventListener('keydown',e=>{
+  if(e.target.matches('input,textarea')) return;
+  if(e.target.matches('textarea')) return; if(e.key==='ArrowRight') stepGo(1); else if(e.key==='ArrowLeft') stepGo(-1);
+});
+/* theme */
+function setTheme(t){document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('wd2-theme',t);}catch(e){}}
+$('themeBtn').onclick=()=>{
+  const dark=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()==='#0e1424';
+  setTheme(dark?'light':'dark');
+};
+try{const t=localStorage.getItem('wd2-theme'); if(t) document.documentElement.setAttribute('data-theme',t);}catch(e){}
+/* ===== TASKS (5 ការវាយតម្លៃ · 100 ពិន្ទុ) ===== */
+const UNI='សាកលវិទ្យាល័យ ហេង សំរិន ត្បូងឃ្មុំ · វិទ្យាស្ថានបច្ចេកវិទ្យាព័ត៌មាន', DEFSUBJ='ការរចនាគេហទំព័រ II';
+const MON=['មករា','កុម្ភៈ','មីនា','មេសា','ឧសភា','មិថុនា','កក្កដា','សីហា','កញ្ញា','តុលា','វិច្ឆិកា','ធ្នូ'];
+const T=[
+ {id:1,pts:15,title:'ការធ្វើតេស្តខ្លី',en:'Short Quiz',desc:'សំណួរ ១០ ជ្រើសរើសចម្លើយ · ១,៥ ពិន្ទុ/សំណួរ · ពិនិត្យលទ្ធផលស្វ័យប្រវត្តិ'},
+ {id:2,pts:15,title:'កិច្ចការអនុវត្តប្រចាំសប្តាហ៍',en:'Weekly Practical Assignment',desc:'ទម្រង់វាយតម្លៃកិច្ចការអនុវត្ត (ទំព័រ Bootstrap/JavaScript/jQuery) តាម ៥ លក្ខណៈវិនិច្ឆ័យ · គណនាពិន្ទុស្វ័យប្រវត្តិ'},
+ {id:3,pts:20,title:'ការប្រឡងពាក់កណ្តាលឆមាស',en:'Midterm Exam',desc:'ទ្រឹស្តី ៥ សំណួរ (១០ ពិន្ទុ) + អនុវត្ត ៣ សំណួរ (១០ ពិន្ទុ) · មេរៀនទី ១–៤'},
+ {id:4,pts:30,title:'ការធ្វើគម្រោងស្រាវជ្រាវ និងធ្វើបទបង្ហាញ “Interactive Website”',en:'Research Project & Presentation',desc:'គម្រោងគេហទំព័រ Interactive ពេញលេញ ៨ ផ្នែក · ៣០ ពិន្ទុ'},
+ {id:5,pts:20,title:'ប្រគល់ឯកសារគម្រោង និងប្រឡងបញ្ចប់វគ្គ',en:'Final Submission & Exam',desc:'ទ្រឹស្តី ៥ សំណួរ (១០ ពិន្ទុ) + អនុវត្ត ៣ សំណួរ (១០ ពិន្ទុ) · មេរៀនទី ៩–១១'}
+];
+const QZ=[
+ ['ស្លាកណាមួយជា Semantic Tag?',['<div>','<span>','<nav>','<b>'],2,1],
+ ['@keyframes ប្រើសម្រាប់អ្វី?',['កំណត់ជំហានចលនា','ភ្ជាប់ Font','បង្កើត Grid','ផ្ទៀងផ្ទាត់ Form'],0,1],
+ ['grid-template-columns: repeat(3, 1fr) បង្កើតអ្វី?',['៣ ជួរដេក','៣ ជួរឈរទទឹងស្មើគ្នា','៣ គម្លាត','៣ ពណ៌'],1,2],
+ ['Bootstrap Grid មានប៉ុន្មានជួរឈរ?',['៦','១០','១២','១៦'],2,3],
+ ['Attribute ណាប្រើបើក Modal ក្នុង Bootstrap?',['data-bs-toggle','data-open','modal-show','aria-modal'],0,4],
+ ['ពាក្យគន្លឹះណាប្រកាសអថេរថេរ (មិនប្តូរតម្លៃ)?',['var','let','const','static'],2,5],
+ ['[1,2,3].map(n => n*2) ឱ្យលទ្ធផលអ្វី?',['[1,2,3]','[2,4,6]','6','[1,4,9]'],1,6],
+ ['Method ណាជ្រើសធាតុតាម CSS Selector?',['getTag()','querySelector()','findNode()','selectAll()'],1,7],
+ ['e.preventDefault() ក្នុង Event submit ធ្វើអ្វី?',['បិទ Browser','ការពារ Form ផ្ទុកទំព័រឡើងវិញ','លុបទិន្នន័យ','បើក Modal'],1,8],
+ ['jQuery Method ណាទាញទិន្នន័យ JSON ពី URL?',['$.getJSON()','$.hide()','$.css()','$.toggle()'],0,11]
+];
+const RUB=[
+ ['ភាពត្រឹមត្រូវនៃ HTML/CSS','ប្រើ Semantic Tags, CSS Grid ត្រឹមត្រូវ ឆ្លង W3C Validator'],
+ ['Bootstrap និង Responsive','ប្រើ Grid, Components បានត្រឹមត្រូវ ហើយសមស្របគ្រប់ទំហំអេក្រង់'],
+ ['JavaScript និង DOM','Variables, Functions, DOM, Event និង Form Validation ដំណើរការ'],
+ ['jQuery និង AJAX','Selectors, Effects ឬ AJAX/JSON ដំណើរការត្រឹមត្រូវ'],
+ ['ការបញ្ជូនទាន់ពេល និងការសហការ','ប្រគល់ត្រឹមកាលកំណត់ និងមានវត្តមានអនុវត្ត']
+];
+const SECT={
+ 3:[['ផ្នែកទ្រឹស្តី · ១០ ពិន្ទុ (សំណួរនីមួយៗ ២ ពិន្ទុ)',[
+   ['តើ Semantic HTML5 ជាអ្វី? រាប់ឈ្មោះស្លាកយ៉ាងតិច ៥ និងប្រយោជន៍។',2,5],
+   ['ពន្យល់ពី CSS Variables, Transition និង @keyframes។',2,5],
+   ['ពន្យល់ CSS Grid (repeat, fr, auto-fit) និង Media Query។',2,5],
+   ['ពន្យល់ Bootstrap Grid និងរាប់ Interactive Components យ៉ាងតិច ៣។',2,5],
+   ['ពន្យល់ពី Bootstrap Modal (modal-header, modal-body, modal-footer) និងតួនាទីរបស់ data-bs-toggle និង data-bs-target។',2,5]]],
+  ['ផ្នែកអនុវត្ត · ១០ ពិន្ទុ',[
+   ['សរសេរ CSS Grid ៣ ជួរឈរ ជាមួយ gap និង Media Query ប្តូរទៅ ១ ជួរនៅ <600px។',3,8],
+   ['សរសេរ Bootstrap Modal ដែលបើកពីប៊ូតុង។',3,6],
+   ['សរសេរទំព័រដែលប្រើ Semantic Tags (header, nav, main, footer) ជាមួយ CSS Variables និង Animation ដោយ @keyframes។',4,8]]]],
+ 5:[['ផ្នែកទ្រឹស្តី · ១០ ពិន្ទុ (សំណួរនីមួយៗ ២ ពិន្ទុ)',[
+   ['ពន្យល់ពី DOM និង querySelector, innerHTML, classList។',2,5],
+   ['Event Handling ជាអ្វី? ឧទាហរណ៍ click, input, submit។',2,5],
+   ['ពន្យល់ Syntax របស់ jQuery និងការប្រើ $(document).ready។',2,5],
+   ['ប្រៀបធៀប hide/show, fadeToggle និង slideToggle។',2,5],
+   ['ពន្យល់ AJAX និង JSON ព្រមទាំង $.ajax() / $.getJSON()។',2,5]]],
+  ['ផ្នែកអនុវត្ត · ១០ ពិន្ទុ',[
+   ['សរសេរ Form ចុះឈ្មោះដែលផ្ទៀងផ្ទាត់ឈ្មោះ អ៊ីមែល និងពាក្យសម្ងាត់ ដោយ JavaScript។',3,8],
+   ['សរសេរ jQuery ឱ្យប៊ូតុងមួយ slideToggle ផ្ទាំងមួយ។',3,6],
+   ['សរសេរ $.ajax() ទាញ JSON ហើយបង្ហាញបញ្ជីឈ្មោះ។',4,8]]]],
+ 4:[['ផ្នែកនៃគម្រោង · ៣០ ពិន្ទុ',[
+   ['១. សេចក្តីផ្តើម គោលបំណង និង Wireframe',3,5],
+   ['២. រចនាសម្ព័ន្ធ HTML5 Semantic (យ៉ាងតិច ៣ ទំព័រ)',3,5],
+   ['៣. CSS3, CSS Grid និង Responsive',5,8],
+   ['៤. Bootstrap 5 Components',4,6],
+   ['៥. JavaScript៖ DOM, Event និង Form Validation',5,8],
+   ['៦. jQuery៖ Effects និង AJAX/JSON',4,6],
+   ['៧. ពិនិត្យដោយ W3C Validator និងសាកល្បងគ្រប់ទំហំអេក្រង់',3,5],
+   ['៨. បទបង្ហាញ និងឯកសារយោង',3,5]]]]
+};
+let curTask=0, ST={};
+try{ST=JSON.parse(localStorage.getItem('wd2-tasks')||'{}')}catch(e){}
+const saveST=()=>{try{localStorage.setItem('wd2-tasks',JSON.stringify(ST))}catch(e){}};
+const fmtD=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?kh(+m[3])+' '+MON[+m[2]-1]+' '+kh(m[1]):''};
+const num=x=>kh(String(x).replace('.',','));
+const fv=k=>ST[k]===undefined?'':ST[k];
+const area=(k,r,ph)=>'<textarea data-k="'+k+'" rows="'+r+'" placeholder="'+(ph||'សរសេរចម្លើយនៅទីនេះ…')+'">'+esc(fv(k))+'</textarea>';
+function taskHead(t){
+  const s=ST['h.subj']===undefined?DEFSUBJ:ST['h.subj'];
+  return '<div class="pb th"><div class="uni2">'+UNI+'</div><h1>'+t.title+' <span class="en">('+t.en+')</span></h1><span class="ptsb">'+kh(t.pts)+' ពិន្ទុ</span>'+
+  '<div class="frow"><label>ឈ្មោះ<input data-k="h.name" value="'+esc(fv('h.name'))+'" placeholder="បញ្ចូលឈ្មោះរបស់អ្នក"></label>'+
+  '<label>មុខវិជ្ជា<input data-k="h.subj" value="'+esc(s)+'"></label>'+
+  '<label>ថ្ងៃខែ<input type="date" data-k="h.date" value="'+esc(fv('h.date'))+'"></label></div></div>';
+}
+function quizBody(){
+  const chk=ST['t1.chk']; let sc=0,ans=0;
+  let h=QZ.map((q,i)=>{const sel=ST['t1.q'+i]; if(sel!==undefined)ans++; if(sel===q[2])sc++;
+    return '<div class="pb qa"><div class="qt"><b>'+kh(i+1)+'.</b><span class="lt">មេរៀនទី '+kh(q[3])+'</span>'+q[0]+'</div><div class="opts">'+
+    q[1].map((o,j)=>{let c='opt';if(chk){if(j===q[2])c+=' ok';else if(sel===j)c+=' bad';}else if(sel===j)c+=' sel';
+      return '<button class="'+c+'" data-q="'+i+'" data-o="'+j+'"'+(chk?' disabled':'')+'>'+'កខគឃ'[j]+'. '+o+'</button>';}).join('')+'</div></div>';}).join('');
+  const pts=sc*1.5;
+  h+='<div class="pb score"><span>'+(chk?'ពិន្ទុទទួលបាន៖ '+num(pts)+' / ១៥ ('+kh(sc)+' ត្រូវ ក្នុង ១០)':'បានឆ្លើយ '+kh(ans)+' / ១០ សំណួរ')+'</span></div>';
+  return h;
+}
+function rubBody(){
+  const sum=RUB.reduce((a,_,i)=>a+(+ST['t2.r'+i]||0),0);
+  let h='<div class="pb brief"><b>កិច្ចការ៖</b> បង្កើតទំព័រ Portfolio ផ្ទាល់ខ្លួន ១ ទំព័រ ដោយប្រើ Bootstrap 5 ជាមួយ JavaScript ឬ jQuery (Form Validation ឬ Effects) ហើយធ្វើឱ្យ Responsive។ ចុចជ្រើសពិន្ទុតាមលក្ខណៈវិនិច្ឆ័យខាងក្រោម (៣ = ល្អ, ២ = មធ្យម, ១ = ខ្សោយ, ០ = គ្មាន)។</div>'+
+   '<div class="pb"><b>ចំណងជើងកិច្ចការ / សមាជិកក្រុម</b>'+area('t2.title',2,'ឧ. Portfolio Page – ឈ្មោះនិស្សិត')+'</div>'+
+   '<div class="pb"><b>សង្ខេបការងារដែលបានអនុវត្ត</b>'+area('t2.sum',5)+'</div><div class="pb sh">តារាងវាយតម្លៃ (៥ × ៣ = ១៥ ពិន្ទុ)</div>';
+  RUB.forEach((r,i)=>{h+='<div class="pb qa"><div class="qt"><b>'+kh(i+1)+'. '+r[0]+'</b><br><small style="color:var(--muted)">'+r[1]+'</small></div><div class="rbs">'+
+    [3,2,1,0].map(v=>'<button class="rb'+(ST['t2.r'+i]===v?' sel':'')+'" data-r="'+i+'" data-v="'+v+'">'+kh(v)+' · '+['គ្មាន','ខ្សោយ','មធ្យម','ល្អ'][v]+'</button>').join('')+'</div></div>';});
+  h+='<div class="pb"><b>មតិវាយតម្លៃ / មតិកែលម្អ</b>'+area('t2.cmt',4,'មតិរបស់គ្រូ ឬការវាយតម្លៃខ្លួនឯង…')+'</div><div class="pb score"><span>ពិន្ទុសរុប៖ '+kh(sum)+' / ១៥</span></div>';
+  return h;
+}
+function examBody(n){
+  let h='',i=0;
+  SECT[n].forEach(g=>{h+='<div class="pb sh">'+g[0]+'</div>';
+    g[1].forEach(q=>{i++;const lab=n===4?'':'<b>'+kh(i>5?i-5:i)+'.</b> ';
+      h+='<div class="pb qa"><div class="qt">'+lab+q[0]+'<span class="pp">'+num(q[1])+' ពិន្ទុ</span></div>'+area('t'+n+'.a'+i,q[2])+'</div>';});});
+  h+='<div class="pb score"><span>ពិន្ទុទទួលបាន (គ្រូបំពេញ)</span><span><input data-k="t'+n+'.score" value="'+esc(fv('t'+n+'.score'))+'" placeholder="—"> / '+kh(T[n-1].pts)+'</span></div>';
+  return h;
+}
+function buildDocx(Zip,n,st){
+  const t=T[n-1];
+  const x=v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  const run=(v,o={})=>'<w:r><w:rPr>'+(o.b?'<w:b/><w:bCs/>':'')+'<w:sz w:val="'+(o.s||22)+'"/><w:szCs w:val="'+(o.s||22)+'"/></w:rPr><w:t xml:space="preserve">'+x(v)+'</w:t></w:r>';
+  const P=(runs,o={})=>'<w:p><w:pPr>'+(o.keep?'<w:keepNext/>':'')+(o.line?'<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9900"/></w:tabs>':'')+'<w:spacing w:before="'+(o.before||0)+'" w:after="'+(o.after===undefined?60:o.after)+'"/>'+(o.c?'<w:jc w:val="center"/>':'')+'</w:pPr>'+runs+'</w:p>';
+  let b=P(run(UNI,{b:1}),{c:1})+P(run(t.title+' ('+t.en+')',{b:1,s:28}),{c:1})+
+    P(run('មុខវិជ្ជា៖ '+(st['h.subj']===undefined?DEFSUBJ:st['h.subj'])+' · '+kh(t.pts)+' ពិន្ទុ'),{c:1})+
+    P(run('ឈ្មោះ៖ '+(st['h.name']||'................................')+'    ថ្ងៃខែ៖ '+(fmtD(st['h.date'])||'............................')),{before:160,after:160});
+  let i=0;
+  SECT[n].forEach(g=>{
+    b+=P(run(g[0],{b:1,s:24}),{keep:1,before:160,after:100});let j=0;
+    g[1].forEach(q=>{i++;j++;
+      b+=P(run(kh(j)+'. ',{b:1})+run(q[0]+' ('+num(q[1])+' ពិន្ទុ)'),{keep:1,before:80});
+      const ans=st['t'+n+'.a'+i];
+      if(ans) ans.split('\n').forEach(l=>b+=P(run(l)));
+      else for(let k=0;k<q[2];k++) b+=P('<w:r><w:tab/></w:r>',{line:1,keep:k<q[2]-1,after:120});
+    });
+  });
+  b+=P(run('ពិន្ទុទទួលបាន (គ្រូបំពេញ)៖ '+(st['t'+n+'.score']||'..........')+' / '+kh(t.pts),{b:1}),{before:240});
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"', H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+  const ct='application/vnd.openxmlformats-officedocument.wordprocessingml.';
+  const z=new Zip(), o={createFolders:false};
+  z.file('[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="'+ct+'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="'+ct+'styles+xml"/></Types>',o);
+  const R=(type,target)=>H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/'+type+'" Target="'+target+'"/></Relationships>';
+  z.file('_rels/.rels',R('officeDocument','word/document.xml'),o);
+  z.file('word/_rels/document.xml.rels',R('styles','styles.xml'),o);
+  z.file('word/styles.xml',H+'<w:styles '+W+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Khmer OS Siemreap" w:hAnsi="Khmer OS Siemreap" w:cs="Khmer OS Siemreap"/><w:lang w:val="en-US" w:bidi="km-KH"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>',o);
+  z.file('word/document.xml',H+'<w:document '+W+'><w:body>'+b+'<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1000" w:bottom="1000" w:left="1000" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>',o);
+  return z;
+}
+
+async function exportDOCX(){
+  const msg=$('tmsg');
+  try{
+    const blob=await buildDocx(JSZip,curTask,ST).generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='WD2-Task'+curTask+'.docx';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),5000);msg.textContent='បានបង្កើត DOCX';
+  }catch(e){msg.textContent='មិនអាចបង្កើត DOCX បានទេ (ត្រូវការអ៊ីនធឺណិត)';}
+}
+document.addEventListener('click',e=>{if(e.target.closest('#docxBtn'))exportDOCX();});
+function renderTask(n){
+  const t=T[n-1];
+  return '<nav class="crumbs"><button data-go="home">ទំព័រដើម</button>'+SMALLCHEV+'<span>ការវាយតម្លៃ '+kh(n)+' / ៥</span></nav><div class="paper" id="paper">'+taskHead(t)+(n===1?quizBody():n===2?rubBody():examBody(n))+'</div>'+
+  '<div class="actions"><button class="btn pri" id="pdfBtn">⬇ ទាញយក PDF</button>'+(SECT[n]&&n!==4?'<button class="btn" id="docxBtn">⬇ ទាញយក DOCX</button>':'')+'<button class="btn" id="rstBtn">សម្អាតចម្លើយ</button>'+(n===1&&!ST['t1.chk']?'<button class="btn" id="chkBtn">ពិនិត្យលទ្ធផល</button>':'')+'<span id="tmsg" style="color:var(--muted);font-size:13.5px"></span></div>';
+}
+function taskNav(){
+  return '<div class="nav-label">ការវាយតម្លៃ · ១០០ ពិន្ទុ</div>'+T.map(t=>'<button class="lesson-btn tbtn" data-t="'+t.id+'" data-go="t'+t.id+'"><span class="lnum">'+kh(t.id)+'</span><span class="ltxt">'+t.title.replace(/ “.*$/,'')+' · '+kh(t.pts)+' ពិន្ទុ</span></button>').join('');
+}
+function tasksHome(){
+  return '<h2 class="sectionh">ការវាយតម្លៃទាំង ៥ · សរុប ១០០ ពិន្ទុ</h2><div class="grid">'+T.map(t=>'<button class="lcard" data-go="t'+t.id+'"><div class="top"><span class="badge">'+kh(t.pts)+' ពិន្ទុ</span><span class="go">'+ARROW+'</span></div><h3>'+t.title+'</h3><p>'+t.desc+'</p></button>').join('')+'</div>';
+}
+function refresh(){const s=$('main').scrollTop;render();$('main').scrollTop=s;}
+function parseHash(){let m;const h=location.hash;curTask=0;results=null;
+  if(m=/^#t([1-5])$/.exec(h)){curTask=+m[1];cur=0;}else{m=/^#s(\d+)$/.exec(h);cur=m&&!LOCK_LESSONS?Math.min(N,+m[1]):0;}}
+function go(t){
+  if(/^t[1-5]$/.test(t)){results=null;$('q').value='';if(location.hash!=='#'+t)location.hash=t;else render();return;}
+  curTask=0;goBase(t);
+}
+function stepGo(d){if(curTask){const n=curTask+d;go(n<1||n>5?'home':'t'+n);}else go(cur+d);}
+function render(){
+  if(curTask&&results===null){
+    const m=$('main');m.innerHTML=renderTask(curTask);m.scrollTop=0;
+    $('pg').textContent='ការវាយតម្លៃ '+kh(curTask)+' / ៥';$('bar').style.width=(curTask/5*100)+'%';
+    $('prev').disabled=false;$('next').disabled=curTask>=5;
+    $('fl').textContent=T[curTask-1].title+' · '+UNI+' · លោកគ្រូ ហ៊ុយ ចំរើន';
+    document.title=T[curTask-1].title.replace(/ “.*$/,'')+' – Web Design II Dashboard';
+    document.querySelectorAll('.lesson').forEach(e=>e.classList.remove('active'));
+    document.querySelectorAll('.sec-btn').forEach(b=>b.classList.remove('active'));
+    $('app').classList.remove('menu');
+  } else renderBase();
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.toggle('active',curTask>0&&results===null&&+b.dataset.t===curTask));
+}
+$('main').addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){ST[k]=e.target.value;saveST();}});
+let rstArm=0;
+$('main').addEventListener('click',e=>{
+  const o=e.target.closest('.opt'),r=e.target.closest('.rb');
+  if(o){ST['t1.q'+o.dataset.q]=+o.dataset.o;saveST();refresh();}
+  else if(r){ST['t2.r'+r.dataset.r]=+r.dataset.v;saveST();refresh();}
+  else if(e.target.closest('#chkBtn')){ST['t1.chk']=1;saveST();refresh();}
+  else if(e.target.closest('#rstBtn')){const b=$('rstBtn');
+    if(!rstArm){rstArm=1;b.textContent='ចុចម្តងទៀតដើម្បីបញ្ជាក់';setTimeout(()=>{rstArm=0;if($('rstBtn'))$('rstBtn').textContent='សម្អាតចម្លើយ';},3000);}
+    else{rstArm=0;Object.keys(ST).forEach(k=>{if(k.indexOf('t'+curTask+'.')===0)delete ST[k];});saveST();refresh();}}
+  else if(e.target.closest('#pdfBtn')) exportPDF();
+});
+async function exportPDF(){
+  const msg=$('tmsg'),btn=$('pdfBtn');btn.disabled=true;msg.textContent='កំពុងបង្កើត PDF…';
+  let stage;
+  try{
+    if(document.fonts&&document.fonts.ready) await document.fonts.ready;
+    stage=document.createElement('div');stage.className='pdfstage';
+    const clone=$('paper').cloneNode(true);stage.appendChild(clone);document.body.appendChild(stage);
+    clone.querySelectorAll('[data-k]').forEach(el=>{
+      const k=el.dataset.k;let v=ST[k];if(v===undefined)v=k==='h.subj'?DEFSUBJ:'';if(k==='h.date')v=fmtD(v);
+      const d=document.createElement('div');d.className='pv'+(el.tagName==='TEXTAREA'?' big':'');
+      if(el.tagName==='TEXTAREA')d.style.minHeight=(el.rows*27)+'px';
+      d.textContent=v;el.replaceWith(d);});
+    clone.querySelectorAll('.opt').forEach(b=>b.disabled=false);
+    const jsPDF=window.jspdf.jsPDF;const pdf=new jsPDF({unit:'mm',format:'a4'});
+    const M=12,W=210-2*M,PH=297-M;let y=M;
+    for(const b of clone.querySelectorAll(':scope > .pb')){
+      const c=await html2canvas(b,{scale:2,backgroundColor:'#ffffff',logging:false});
+      const h=c.height*W/c.width;
+      if(y+h>PH&&y>M){pdf.addPage();y=M;}
+      pdf.addImage(c.toDataURL('image/jpeg',0.95),'JPEG',M,y,W,h);y+=h+2.5;
+    }
+    const nm=(ST['h.name']||'').replace(/[\\\/:*?"<>|]/g,'').trim();
+    const file='WD2-Task'+curTask+(nm?'-'+nm:'')+'.pdf';
+    const blob=pdf.output('blob');let dl=null;
+    try{dl=window.claude&&await claude.use('downloads');}catch(_){}
+    const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    let f=null;try{f=new File([blob],file,{type:'application/pdf'});}catch(_){}
+    if(dl){await dl.save({filename:file,data:blob});msg.textContent='រួចរាល់ ✔';}
+    else if(ios&&f&&navigator.canShare&&navigator.canShare({files:[f]})){
+      // iOS needs a fresh tap before opening the share sheet
+      const sb=document.createElement('button');sb.type='button';sb.className='btn pri';sb.textContent='រក្សាទុក / ចែករំលែក PDF';
+      sb.onclick=()=>navigator.share({files:[f]}).catch(e=>{if(e.name!=='AbortError')pdf.save(file);});
+      msg.textContent='';msg.appendChild(sb);}
+    else{pdf.save(file);msg.textContent='រួចរាល់ ✔';}
+  }catch(err){
+    msg.textContent=(err&&err.code==='declined')?'បានបោះបង់ការរក្សាទុក':'មិនអាចបង្កើត PDF បានទេ';console.error(err);
+  }finally{if(stage)stage.remove();btn.disabled=false;}
+}
+
+function renderHome(){return renderHomeBase()+tasksHome();}
+buildSide();
+parseHash();render();
+</script>
+</body>
+</html>
